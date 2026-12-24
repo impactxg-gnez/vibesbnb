@@ -78,7 +78,7 @@ export default function MessagesPage() {
       // Only auto-select on initial load
       if (!initialLoadDone.current) {
         const desktop =
-          typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches;
+          typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches;
         if (preselectedId) {
           setSelectedConversation(preselectedId);
         } else if (desktop && data.conversations?.[0]?.id) {
@@ -249,10 +249,10 @@ export default function MessagesPage() {
         <h1 className={`text-2xl lg:text-4xl font-bold text-white max-lg:px-4 max-lg:pt-3 ${threadOpen ? 'hidden lg:block lg:mb-8' : 'mb-3 lg:mb-8'}`}>
           Messages
         </h1>
-        <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-3 lg:gap-6 max-lg:h-full">
+        <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-3 lg:gap-6 max-lg:h-full">
           <div
             className={`${
-              threadOpen ? 'hidden lg:block' : 'block'
+              threadOpen ? 'hidden md:block' : 'block'
             } bg-gray-900 border border-gray-800 max-lg:border-x-0 max-lg:rounded-none rounded-xl p-4 h-full overflow-y-auto custom-scrollbar`}
           >
             <div className="flex items-center justify-between gap-2 mb-4">
@@ -361,7 +361,7 @@ export default function MessagesPage() {
           </div>
           <div
             className={`${
-              threadOpen ? 'flex' : 'hidden lg:flex'
+              threadOpen ? 'flex' : 'hidden md:flex'
             } lg:col-span-2 h-full flex-col min-h-0 border border-gray-800 max-lg:border-x-0 max-lg:rounded-none rounded-xl bg-gray-900 overflow-hidden`}
           >
             {selectedConversationObj ? (

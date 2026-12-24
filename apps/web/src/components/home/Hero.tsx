@@ -74,7 +74,7 @@ export function Hero() {
   };
 
   return (
-    <div className="relative h-[min(88dvh,620px)] sm:h-[580px] md:h-[700px] overflow-hidden bg-black">
+    <div className="relative h-[min(88dvh,620px)] sm:h-[580px] md:h-[700px] short:!h-[300px] squat:!h-[430px] overflow-hidden bg-black">
       {reduceMotion ? (
         <img
           src="/miami-hero.jpg"
@@ -97,7 +97,7 @@ export function Hero() {
       <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/25" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/70" />
 
-      <div className="relative container mx-auto px-4 sm:px-6 h-full flex flex-col justify-center pb-24 sm:pb-16 md:pb-0">
+      <div className="relative container mx-auto px-4 sm:px-6 h-full flex flex-col justify-center pb-24 sm:pb-16 md:pb-0 short:!pb-12 squat:!pb-14">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -106,7 +106,7 @@ export function Hero() {
         >
 
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#FAF3EA] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] mb-8 sm:mb-10 md:mb-12 tracking-tight leading-[1.08] sm:leading-tight dark:text-white dark:drop-shadow-none">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl short:!text-3xl squat:!text-5xl font-bold text-[#FAF3EA] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] mb-8 sm:mb-10 md:mb-12 short:!mb-0 squat:!mb-0 tracking-tight leading-[1.08] sm:leading-tight dark:text-white dark:drop-shadow-none">
             Find your <br />
             <span className="sr-only">wellness-friendly, 420 certified, holistic-inclusive, and session-friendly </span>
             <RotatingHeroPhrase /> <br />
@@ -116,10 +116,10 @@ export function Hero() {
           {/* Minimal Search Bar */}
 
 
-          <div className="mt-12 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6 relative z-40">
+          <div className="mt-12 short:!mt-5 squat:!mt-7 flex flex-col short:flex-row sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6 relative z-40">
             <button
               onClick={() => handleSearch()}
-              className="bg-[#193F25] text-[#FAF3EA] px-6 sm:px-8 py-4 rounded-full font-bold flex items-center justify-center gap-3 hover:bg-[#234F30] transition-all shadow-[0_12px_28px_rgba(25,63,37,0.28)] group dark:bg-primary-500 dark:text-black dark:hover:bg-primary-400 dark:shadow-[0_0_30px_rgba(0,230,118,0.3)]"
+              className="bg-[#193F25] text-[#FAF3EA] px-6 sm:px-8 py-4 short:!py-2.5 squat:!py-3 rounded-full font-bold flex items-center justify-center gap-3 hover:bg-[#234F30] transition-all shadow-[0_12px_28px_rgba(25,63,37,0.28)] group dark:bg-primary-500 dark:text-black dark:hover:bg-primary-400 dark:shadow-[0_0_30px_rgba(0,230,118,0.3)]"
             >
               <Globe
                 className="w-5 h-5 text-[#FFFFFF] dark:text-black group-hover:rotate-12 transition-transform"
@@ -130,7 +130,7 @@ export function Hero() {
             </button>
             <Link
               href="/host"
-              className="bg-[#FAF3EA] text-[#193F25] border border-[#193F25]/35 hover:bg-[#F4E6D4] px-6 sm:px-8 py-4 rounded-full font-bold transition-all text-center shadow-[0_12px_28px_rgba(25,63,37,0.18)] dark:bg-white/5 dark:hover:bg-white/10 dark:border-white/10 dark:text-white dark:shadow-none"
+              className="bg-[#FAF3EA] text-[#193F25] border border-[#193F25]/35 hover:bg-[#F4E6D4] px-6 sm:px-8 py-4 short:!py-2.5 squat:!py-3 rounded-full font-bold transition-all text-center shadow-[0_12px_28px_rgba(25,63,37,0.18)] dark:bg-white/5 dark:hover:bg-white/10 dark:border-white/10 dark:text-white dark:shadow-none"
             >
               Become a Host
             </Link>

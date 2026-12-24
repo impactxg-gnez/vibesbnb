@@ -297,7 +297,7 @@ export default function MapPage() {
       </div>
 
       {/* Map Container */}
-      <div className="relative w-full" style={{ height: 'calc(100vh - 120px)' }}>
+      <div className="relative w-full" style={{ height: 'calc(100dvh - 120px)' }}>
         {loading ? (
           <div className="absolute inset-0 flex items-center justify-center bg-[#FAF3EA] dark:bg-gray-900">
             <div className="text-center">

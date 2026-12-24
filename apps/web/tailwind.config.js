@@ -1,3 +1,5 @@
+const plugin = require('tailwindcss/plugin');
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: 'class',
@@ -58,7 +60,21 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    plugin(({ addVariant }) => {
+      // Phones held sideways, incl. iPhone Duo folded (594x368 CSS px in Safari).
+      // The 560px floor keeps an open keyboard on a portrait phone from matching.
+      addVariant(
+        'short',
+        '@media (max-height: 480px) and (min-width: 560px) and (max-width: 1023px)'
+      );
+      // Tablet-width but not tall: iPhone Duo unfolded in landscape (951x585-620).
+      addVariant(
+        'squat',
+        '@media (min-height: 481px) and (max-height: 680px) and (min-width: 768px) and (max-width: 1023px)'
+      );
+    }),
+  ],
 };
 
 

@@ -91,7 +91,7 @@ export default function HostMessagesPage() {
       // Auto-select on desktop (or deep link). Phone shows the inbox first so the thread can use the full screen.
       if (!initialLoadDone.current) {
         const desktop =
-          typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches;
+          typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches;
         if (preselectedId) {
           setSelectedConversation(preselectedId);
         } else if (desktop && hostConvs.length > 0) {
@@ -296,11 +296,11 @@ export default function HostMessagesPage() {
           </div>
         </div>
 
-        <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-3 lg:gap-6 max-lg:h-full">
+        <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-3 lg:gap-6 max-lg:h-full">
           {/* Conversation List */}
           <div
             className={`${
-              threadOpen ? 'hidden lg:flex' : 'flex'
+              threadOpen ? 'hidden md:flex' : 'flex'
             } bg-gray-900 border border-gray-800 max-lg:border-x-0 max-lg:rounded-none rounded-2xl flex-col overflow-hidden shadow-2xl min-h-0 h-full`}
           >
             <div className="p-4 border-b border-gray-800 flex items-center justify-between gap-2">
@@ -446,7 +446,7 @@ export default function HostMessagesPage() {
           {/* Chat + booking actions */}
           <div
             className={`${
-              threadOpen ? 'flex' : 'hidden lg:flex'
+              threadOpen ? 'flex' : 'hidden md:flex'
             } lg:col-span-2 h-full bg-gray-900 border border-gray-800 max-lg:border-x-0 max-lg:rounded-none rounded-2xl overflow-hidden shadow-2xl flex-col min-h-0`}
           >
             {selectedConversationObj ? (

@@ -978,7 +978,7 @@ export default function ListingDetailPage({
                 </span>
               ) : null}
             </div>
-            <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 text-gray-400">
+            <div className="flex flex-col md:flex-row md:flex-wrap md:items-center gap-2 md:gap-x-4 text-gray-400">
               <p className="text-emerald-400 font-semibold tracking-wide">
                 {property.type ? `${property.type} in ` : ''}{getGeneralLocation(property.location)}
               </p>
@@ -990,7 +990,7 @@ export default function ListingDetailPage({
                 onClick={openReviewsModal}
                 starSize={18}
               />
-              <span className="hidden md:block text-gray-700">•</span>
+              <span className="hidden lg:block text-gray-700">•</span>
               <p className="text-white font-semibold">
                 From ${displayNightlyRate}
                 <span className="text-gray-400 font-normal"> / night</span>

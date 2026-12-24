@@ -140,7 +140,7 @@ export function FeaturedProperties() {
         return (
             <div className="container mx-auto px-6 py-24">
                 <div className="h-10 w-64 bg-white/5 animate-pulse rounded-lg mb-12"></div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8">
                     {[1, 2, 3].map(i => (
                         <div key={i} className="h-96 bg-white/5 animate-pulse rounded-[2.5rem]"></div>
                     ))}
@@ -173,7 +173,7 @@ export function FeaturedProperties() {
                 </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8">
                 {properties.map((property, index) => (
                     <motion.div
                         key={property.id}

@@ -69,6 +69,9 @@ html.dark {
     color: var(--ink);
     @apply transition-colors antialiased;
     overflow-x: clip;
+    /* viewport-fit=cover: keep content clear of side cutouts and controls in landscape */
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
   }
 
   /* WCAG 2.2 AA — visible keyboard focus (do not remove without replacement) */
@@ -498,6 +501,14 @@ html:not(.dark) .shadow-2xl {
 
   .skip-link:focus {
     transform: translateY(0);
+  }
+
+  /* Full-width bars: background reaches the screen edge, content stays inside the safe area */
+  .safe-bleed-x {
+    margin-left: calc(-1 * env(safe-area-inset-left, 0px));
+    margin-right: calc(-1 * env(safe-area-inset-right, 0px));
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
   }
 
   .no-layout-shift {

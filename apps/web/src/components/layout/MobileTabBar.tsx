@@ -62,8 +62,8 @@ export function MobileTabBar() {
   }, [pathname]);
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden pb-[env(safe-area-inset-bottom,0px)] bg-[#193F25] border-t border-[#E8C99A]/25 backdrop-blur-xl dark:bg-surface-dark/80 dark:border-white/5">
-      <div className="grid grid-cols-5 h-20">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden pb-[env(safe-area-inset-bottom,0px)] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] bg-[#193F25] border-t border-[#E8C99A]/25 backdrop-blur-xl dark:bg-surface-dark/80 dark:border-white/5">
+      <div className="grid grid-cols-5 h-20 short:h-12">
         {navItems.map((item) => {
           const href = item.id === 'messages' ? messagesHref : item.href;
           const isActive = itemIsActive(pathname || '', item);
@@ -84,11 +84,11 @@ export function MobileTabBar() {
                 />
               )}
               <div
-                className={`flex flex-col items-center justify-center transition-transform duration-300 ${isActive ? 'scale-110' : 'scale-100'}`}
+                className={`flex flex-col short:flex-row short:gap-1.5 items-center justify-center transition-transform duration-300 ${isActive ? 'scale-110' : 'scale-100'}`}
               >
                 <span className="relative">
                   <svg
-                    className={`w-6 h-6 mb-1 transition-transform ${isActive ? 'stroke-[2.5px]' : 'stroke-2'}`}
+                    className={`w-6 h-6 mb-1 short:w-5 short:h-5 short:mb-0 transition-transform ${isActive ? 'stroke-[2.5px]' : 'stroke-2'}`}
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"

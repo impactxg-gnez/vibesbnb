@@ -8,7 +8,7 @@ import { INSTAGRAM_PROFILE } from '@/lib/instagram';
 
 export function Footer() {
   return (
-    <footer className="bg-surface-dark border-t border-white/10 mt-auto">
+    <footer className="safe-bleed-x bg-surface-dark border-t border-white/10 mt-auto">
       <div className="container mx-auto px-4 sm:px-6 py-10 max-w-6xl">
         {/* Instagram Feed Strip */}
         <InstagramFooterStrip />

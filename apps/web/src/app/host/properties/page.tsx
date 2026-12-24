@@ -1532,14 +1532,14 @@ export default function HostPropertiesPage() {
         })()}
 
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
           <div>
             <h1 className="text-4xl font-bold text-white mb-2">My Properties</h1>
             <p className="text-gray-400">
               Manage your listings and earnings
             </p>
           </div>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <button
               onClick={() => {
                 const profileUrl = `${window.location.origin}/host/${user?.id}`;
@@ -2003,7 +2003,7 @@ export default function HostPropertiesPage() {
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {properties.map((property) => {
               const isSelected = selectedProperties.includes(property.id);
               return (

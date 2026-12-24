@@ -23,8 +23,8 @@ export function LayoutContent({ children }: LayoutContentProps) {
         Skip to main content
       </a>
       <HostPendingBrowseModal />
-      <div className="border-b bg-gold/20 border-gold/40 text-espresso dark:bg-amber-500/15 dark:border-amber-500/30 dark:text-amber-200">
-        <div className="container mx-auto px-4 py-2 text-xs md:text-sm font-semibold text-center">
+      <div className="safe-bleed-x border-b bg-gold/20 border-gold/40 text-espresso dark:bg-amber-500/15 dark:border-amber-500/30 dark:text-amber-200">
+        <div className="container mx-auto px-4 py-2 short:py-1 text-xs md:text-sm font-semibold text-center">
           This site is currently in beta — some features might not work.
         </div>
       </div>
@@ -35,8 +35,8 @@ export function LayoutContent({ children }: LayoutContentProps) {
         tabIndex={-1}
         className={
           isMessages
-            ? 'flex-grow outline-none pb-[calc(5rem+env(safe-area-inset-bottom,0px))] md:pb-0 max-lg:h-[calc(100dvh-7.5rem)] max-lg:overflow-hidden max-lg:flex max-lg:flex-col'
-            : 'flex-grow outline-none pb-[calc(5rem+env(safe-area-inset-bottom,0px))] md:pb-0'
+            ? 'flex-grow outline-none pb-[calc(5rem+env(safe-area-inset-bottom,0px))] short:pb-[calc(3rem+env(safe-area-inset-bottom,0px))] md:pb-0 max-lg:h-[calc(100dvh-7.5rem)] max-lg:overflow-hidden max-lg:flex max-lg:flex-col'
+            : 'flex-grow outline-none pb-[calc(5rem+env(safe-area-inset-bottom,0px))] short:pb-[calc(3rem+env(safe-area-inset-bottom,0px))] md:pb-0'
         }
       >
         {children}

@@ -475,7 +475,7 @@ export default function ChatWindow({
             <button
               type="button"
               onClick={onBack}
-              className="lg:hidden shrink-0 p-1.5 -ml-1 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white"
+              className="md:hidden shrink-0 p-1.5 -ml-1 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white"
               aria-label="Back to conversations"
             >
               <ArrowLeft size={20} />

@@ -208,9 +208,9 @@ export function Header() {
 
   return (
     <>
-    <header className="bg-[#FAF3EA]/95 backdrop-blur-xl border-b border-[#51372B]/15 sticky top-0 z-50 shadow-[0_4px_24px_-10px_rgba(81,55,43,0.12)] dark:bg-surface-dark/90 dark:border-primary-500/10 dark:shadow-[0_4px_30px_-10px_rgba(16,185,129,0.15)]">
+    <header className="safe-bleed-x bg-[#FAF3EA]/95 backdrop-blur-xl border-b border-[#51372B]/15 sticky top-0 z-50 shadow-[0_4px_24px_-10px_rgba(81,55,43,0.12)] dark:bg-surface-dark/90 dark:border-primary-500/10 dark:shadow-[0_4px_30px_-10px_rgba(16,185,129,0.15)]">
       <div className="container mx-auto px-3 sm:px-6 max-w-full">
-        <div className="flex items-center justify-between gap-2 h-16 sm:h-20 min-w-0">
+        <div className="flex items-center justify-between gap-2 h-16 sm:h-20 short:!h-14 min-w-0">
           {/* Logo */}
           <Link href={isInHostingMode ? "/host/properties" : "/"} className="flex items-center space-x-1.5 sm:space-x-2 group shrink-0 min-w-0">
             <div className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center transition-transform group-hover:scale-110 drop-shadow-[0_0_8px_rgba(16,185,129,0.3)] shrink-0">
@@ -226,6 +226,13 @@ export function Header() {
               activeCategory={headerCategoryChip}
             />
           </nav>
+
+          {/* Sideways phones: vibe picker shares the top row to save height */}
+          {pathname !== '/messages' && pathname !== '/host/messages' && (
+            <div className="hidden short:block min-w-0 flex-1 max-w-[11rem]">
+              <ChooseYourVibeMenu activeCategory={headerCategoryChip} className="w-full" fullWidth />
+            </div>
+          )}
 
           {/* Right Side */}
           <div className="flex items-center space-x-1.5 sm:space-x-3 md:space-x-6 shrink-0 min-w-0">
@@ -386,7 +393,7 @@ export function Header() {
                       {showUserMenu && (
                         <div
                           role="menu"
-                          className="w-full min-w-0 max-md:fixed max-md:left-3 max-md:right-3 max-md:top-[4.75rem] sm:max-md:top-24 max-md:mt-0 max-md:max-h-[min(70vh,28rem)] max-md:overflow-y-auto max-md:overscroll-contain max-md:shadow-2xl md:absolute md:top-full md:mt-2 md:right-0 md:left-auto md:max-h-none md:overflow-hidden md:w-56 bg-[#FAF3EA] border border-[#51372B]/15 rounded-2xl shadow-[0_15px_40px_rgba(81,55,43,0.16)] z-[100] dark:bg-gray-950 dark:border-primary-500/20 dark:shadow-[0_15px_40px_rgba(0,0,0,0.4)]"
+                          className="w-full max-md:!w-auto min-w-0 max-md:fixed max-md:left-3 max-md:right-3 max-md:top-[4.75rem] sm:max-md:top-24 max-md:mt-0 max-md:max-h-[min(70vh,28rem)] short:!max-h-[calc(100dvh-9.5rem)] max-md:overflow-y-auto max-md:overscroll-contain max-md:shadow-2xl md:absolute md:top-full md:mt-2 md:right-0 md:left-auto md:max-h-none md:overflow-hidden md:w-56 bg-[#FAF3EA] border border-[#51372B]/15 rounded-2xl shadow-[0_15px_40px_rgba(81,55,43,0.16)] z-[100] dark:bg-gray-950 dark:border-primary-500/20 dark:shadow-[0_15px_40px_rgba(0,0,0,0.4)]"
                         >
                           <div className="px-4 py-3 bg-white/5 border-b border-white/5">
                             <p className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Signed in as</p>
@@ -558,7 +565,7 @@ export function Header() {
                         <div
                           role="dialog"
                           aria-label="Switch account"
-                          className="w-full min-w-0 max-md:max-w-none max-md:fixed max-md:left-3 max-md:right-3 max-md:top-[4.75rem] sm:max-md:top-24 max-md:mt-0 max-md:max-h-[min(75vh,32rem)] max-md:overflow-y-auto max-md:overscroll-contain max-md:shadow-2xl md:absolute md:top-full md:mt-2 md:right-0 md:left-auto md:max-h-none md:overflow-hidden md:w-80 md:max-w-[min(20rem,calc(100vw-1.5rem))] bg-[#FAF3EA] border border-[#51372B]/15 rounded-3xl shadow-[0_25px_60px_rgba(81,55,43,0.16)] py-5 z-[100] transform transition-all animate-in fade-in slide-in-from-top-4 duration-300 dark:bg-gray-950 dark:border-primary-500/30 dark:shadow-[0_25px_60px_rgba(0,0,0,0.6)]"
+                          className="w-full max-md:!w-auto min-w-0 max-md:max-w-none max-md:fixed max-md:left-3 max-md:right-3 max-md:top-[4.75rem] sm:max-md:top-24 max-md:mt-0 max-md:max-h-[min(75vh,32rem)] short:!max-h-[calc(100dvh-9.5rem)] max-md:overflow-y-auto max-md:overscroll-contain max-md:shadow-2xl md:absolute md:top-full md:mt-2 md:right-0 md:left-auto md:max-h-none md:overflow-hidden md:w-80 md:max-w-[min(20rem,calc(100vw-1.5rem))] bg-[#FAF3EA] border border-[#51372B]/15 rounded-3xl shadow-[0_25px_60px_rgba(81,55,43,0.16)] py-5 z-[100] transform transition-all animate-in fade-in slide-in-from-top-4 duration-300 dark:bg-gray-950 dark:border-primary-500/30 dark:shadow-[0_25px_60px_rgba(0,0,0,0.6)]"
                         >
                           <div className="px-6 pb-4 border-b border-white/5 flex items-center justify-between">
                             <h3 className="text-sm font-black text-white uppercase tracking-[0.2em]">Switch Account</h3>
@@ -651,7 +658,7 @@ export function Header() {
                       {showGuestMenu && (
                         <div
                           role="menu"
-                          className="w-full min-w-0 max-md:fixed max-md:left-3 max-md:right-3 max-md:top-[4.75rem] sm:max-md:top-24 max-md:mt-0 max-md:max-h-[min(70vh,28rem)] max-md:overflow-y-auto md:absolute md:right-0 md:top-full md:mt-2 md:w-48 md:left-auto bg-[#FAF3EA] border border-[#51372B]/15 rounded-2xl shadow-[0_15px_40px_rgba(81,55,43,0.16)] z-[100] py-2 dark:bg-gray-950 dark:border-primary-500/20 dark:shadow-2xl"
+                          className="w-full max-md:!w-auto min-w-0 max-md:fixed max-md:left-3 max-md:right-3 max-md:top-[4.75rem] sm:max-md:top-24 max-md:mt-0 max-md:max-h-[min(70vh,28rem)] short:!max-h-[calc(100dvh-9.5rem)] max-md:overflow-y-auto md:absolute md:right-0 md:top-full md:mt-2 md:w-48 md:left-auto bg-[#FAF3EA] border border-[#51372B]/15 rounded-2xl shadow-[0_15px_40px_rgba(81,55,43,0.16)] z-[100] py-2 dark:bg-gray-950 dark:border-primary-500/20 dark:shadow-2xl"
                         >
                           {COMPANY_LINKS.map((item) => (
                             <Link
@@ -704,7 +711,7 @@ export function Header() {
 
         {/* Phone/tablet: vibe picker on its own row so it never covers the logo */}
         {pathname !== '/messages' && pathname !== '/host/messages' && (
-        <div className="lg:hidden pb-2.5 -mt-1">
+        <div className="lg:hidden short:hidden pb-2.5 -mt-1">
           <ChooseYourVibeMenu
             activeCategory={headerCategoryChip}
             className="w-full"

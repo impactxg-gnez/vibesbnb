@@ -1664,7 +1664,7 @@ export default function SearchPage() {
             )}
 
             {loading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                 {[1, 2, 3, 4].map((n) => (
                   <div key={n} className="animate-pulse">
                     <div className="bg-surface h-72 rounded-3xl mb-3"></div>
@@ -1703,7 +1703,7 @@ export default function SearchPage() {
                 )}
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                 {displayedListings.map((listing, index) => (
                   <ListingCard
                     key={listing.id}
