@@ -146,7 +146,7 @@ export default function ManageServiceFeePage() {
                   step="0.1"
                   value={serviceFee}
                   onChange={(e) => setServiceFee(Number(e.target.value))}
-                  className="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-forest-500 focus:border-transparent"
                 />
                 <DollarSign className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <span className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500">
@@ -169,7 +169,7 @@ export default function ManageServiceFeePage() {
                   step="0.1"
                   value={hostFee}
                   onChange={(e) => setHostFee(Number(e.target.value))}
-                  className="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-forest-500 focus:border-transparent"
                 />
                 <DollarSign className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <span className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500">
@@ -211,7 +211,7 @@ export default function ManageServiceFeePage() {
             <button
               onClick={handleSave}
               disabled={saving}
-              className="w-full bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full bg-forest-600 text-white py-3 rounded-lg font-semibold hover:bg-forest-700 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               <Save className="w-5 h-5" />
               {saving ? 'Saving...' : 'Save platform fees'}

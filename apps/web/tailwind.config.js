@@ -1,4 +1,5 @@
 const plugin = require('tailwindcss/plugin');
+const themeColors = require('./tailwind.theme-colors');
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -10,6 +11,7 @@ module.exports = {
   ],
   theme: {
     extend: {
+      ...themeColors.extend,
       keyframes: {
         'vibes-loadbar': {
           '0%': { left: '-45%' },
@@ -20,20 +22,10 @@ module.exports = {
         'vibes-loadbar': 'vibes-loadbar 1.35s ease-in-out infinite',
       },
       colors: {
-        // Original site tokens — used as-is in dark mode (emerald on #0A0A0A).
-        // Light mode remaps these via html:not(.dark) rules in globals.css.
-        primary: {
-          50: '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#4ade80',
-          500: '#00E676',
-          600: '#00C853',
-          700: '#00A144',
-          800: '#008137',
-          900: '#00652B',
-        },
+        // Text, background, border and gradient uses of these follow the theme:
+        // see tailwind.theme-colors.js.
+        primary: themeColors.PRIMARY,
+        forest: themeColors.FOREST,
         gold: {
           DEFAULT: '#B78438',
           500: '#B78438',
@@ -50,11 +42,7 @@ module.exports = {
           DEFAULT: '#51372B',
           500: '#51372B',
         },
-        surface: {
-          light: '#2A2A2A',
-          DEFAULT: '#1A1A1A',
-          dark: '#0A0A0A',
-        },
+        surface: themeColors.SURFACE,
         // ~7.6:1 on #0A0A0A — WCAG 2.2 AA for normal text in dark mode
         muted: '#B3B3B3',
       },

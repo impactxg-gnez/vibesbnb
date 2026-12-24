@@ -282,7 +282,7 @@ export default function ReviewsManagementPage() {
     return (
       <AdminLayout>
         <div className="flex items-center justify-center h-64">
-          <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+          <Loader2 className="w-8 h-8 animate-spin text-forest-600" />
         </div>
       </AdminLayout>
     );
@@ -299,7 +299,7 @@ export default function ReviewsManagementPage() {
           <h1 className="text-2xl font-bold text-gray-900">Reviews Management</h1>
           <button
             onClick={() => setShowTeamReviewForm(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition"
+            className="flex items-center gap-2 px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition"
           >
             <MessageSquarePlus className="w-5 h-5" />
             Add VibesBNB Review
@@ -322,7 +322,7 @@ export default function ReviewsManagementPage() {
           </div>
           <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
             <p className="text-sm text-gray-500">VibesBNB Reviews</p>
-            <p className="text-2xl font-bold text-purple-600">{teamReviewCount}</p>
+            <p className="text-2xl font-bold text-forest-600">{teamReviewCount}</p>
           </div>
         </div>
 
@@ -336,13 +336,13 @@ export default function ReviewsManagementPage() {
                 placeholder="Search reviews..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent"
               />
             </div>
             <select
               value={propertyFilter}
               onChange={(e) => setPropertyFilter(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent"
             >
               <option value="all">All Properties</option>
               {properties.map((property) => (
@@ -354,7 +354,7 @@ export default function ReviewsManagementPage() {
             <select
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value as any)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent"
             >
               <option value="all">All Types</option>
               <option value="user">User Reviews</option>
@@ -363,7 +363,7 @@ export default function ReviewsManagementPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as any)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent"
             >
               <option value="all">All Status</option>
               <option value="pending">Pending</option>
@@ -415,14 +415,14 @@ export default function ReviewsManagementPage() {
                         {review.status}
                       </span>
                       {review.is_team_review && (
-                        <span className="px-2 py-1 text-xs rounded-full bg-purple-100 text-purple-800">
+                        <span className="px-2 py-1 text-xs rounded-full bg-forest-100 text-forest-800">
                           Team Review
                         </span>
                       )}
                     </div>
                     <p className="text-sm text-gray-500 mb-2">
                       By {review.is_team_review ? (
-                        <span className="font-medium text-purple-600">{review.reviewer_name || 'VibesBNB Team'}</span>
+                        <span className="font-medium text-forest-600">{review.reviewer_name || 'VibesBNB Team'}</span>
                       ) : (
                         review.user_name
                       )}
@@ -496,7 +496,7 @@ export default function ReviewsManagementPage() {
                   <select
                     value={teamReviewForm.property_id}
                     onChange={(e) => setTeamReviewForm({ ...teamReviewForm, property_id: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-forest-500 focus:border-transparent"
                     required
                   >
                     <option value="">Select a property</option>
@@ -541,14 +541,14 @@ export default function ReviewsManagementPage() {
                     value={teamReviewForm.comment}
                     onChange={(e) => setTeamReviewForm({ ...teamReviewForm, comment: e.target.value })}
                     rows={4}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-forest-500 focus:border-transparent resize-none"
                     placeholder="Write your review as the VibesBNB Team..."
                     required
                   />
                 </div>
 
-                <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
-                  <p className="text-sm text-purple-700">
+                <div className="bg-forest-50 border border-forest-200 rounded-lg p-3">
+                  <p className="text-sm text-forest-700">
                     <strong>Note:</strong> This review will be displayed as a "VibesBNB Team" review on the property listing.
                   </p>
                 </div>
@@ -564,7 +564,7 @@ export default function ReviewsManagementPage() {
                   <button
                     type="submit"
                     disabled={submittingTeamReview}
-                    className="flex-1 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition disabled:opacity-50 flex items-center justify-center gap-2"
+                    className="flex-1 px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition disabled:opacity-50 flex items-center justify-center gap-2"
                   >
                     {submittingTeamReview ? (
                       <>

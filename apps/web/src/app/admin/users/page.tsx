@@ -367,7 +367,7 @@ export default function ManageUsersPage() {
                 placeholder="Search users..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent"
               />
             </div>
           </div>
@@ -377,8 +377,8 @@ export default function ManageUsersPage() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-                <Users className="w-5 h-5 text-purple-600" />
+              <div className="w-10 h-10 bg-forest-100 rounded-lg flex items-center justify-center">
+                <Users className="w-5 h-5 text-forest-600" />
               </div>
               <div>
                 <p className="text-sm text-gray-500">Total Users</p>
@@ -427,7 +427,7 @@ export default function ManageUsersPage() {
             onClick={() => setActiveTab('all')}
             className={`px-4 py-2 rounded-lg font-medium transition ${
               activeTab === 'all'
-                ? 'bg-purple-600 text-white'
+                ? 'bg-forest-600 text-white'
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
             }`}
           >
@@ -448,7 +448,7 @@ export default function ManageUsersPage() {
             onClick={() => setActiveTab('travellers')}
             className={`px-4 py-2 rounded-lg font-medium transition flex items-center gap-2 ${
               activeTab === 'travellers'
-                ? 'bg-blue-600 text-white'
+                ? 'bg-forest-600 text-white'
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
             }`}
           >
@@ -515,11 +515,11 @@ export default function ManageUsersPage() {
                     <tr key={userData.id} className="hover:bg-gray-50">
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center">
-                          <div className="flex-shrink-0 h-10 w-10 bg-purple-100 rounded-full flex items-center justify-center overflow-hidden">
+                          <div className="flex-shrink-0 h-10 w-10 bg-forest-100 rounded-full flex items-center justify-center overflow-hidden">
                             {userData.avatar_url ? (
                               <img src={userData.avatar_url} alt={userData.name} className="w-full h-full object-cover" />
                             ) : (
-                              <User className="w-5 h-5 text-purple-600" />
+                              <User className="w-5 h-5 text-forest-600" />
                             )}
                           </div>
                           <div className="ml-4">
@@ -553,7 +553,7 @@ export default function ManageUsersPage() {
                           userData.role === 'host' 
                             ? 'bg-emerald-100 text-emerald-800' 
                             : userData.role === 'admin'
-                            ? 'bg-purple-100 text-purple-800'
+                            ? 'bg-forest-100 text-forest-800'
                             : 'bg-blue-100 text-blue-800'
                         }`}>
                           {userData.role === 'host' && <Building className="w-3 h-3 mr-1" />}
@@ -611,7 +611,7 @@ export default function ManageUsersPage() {
                             type="button"
                             onClick={() => openEditModal(userData)}
                             disabled={userData.role === 'admin'}
-                            className="text-purple-600 hover:text-purple-900 flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
+                            className="text-forest-600 hover:text-forest-900 flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
                           >
                             <Pencil className="w-4 h-4" />
                             Edit
@@ -786,7 +786,7 @@ export default function ManageUsersPage() {
                     type="text"
                     value={editForm.name}
                     onChange={(e) => setEditForm((f) => ({ ...f, name: e.target.value }))}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500"
                   />
                 </div>
                 <div>
@@ -795,7 +795,7 @@ export default function ManageUsersPage() {
                     type="email"
                     value={editForm.email}
                     onChange={(e) => setEditForm((f) => ({ ...f, email: e.target.value }))}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500"
                   />
                 </div>
                 <div>
@@ -804,7 +804,7 @@ export default function ManageUsersPage() {
                     type="tel"
                     value={editForm.phone}
                     onChange={(e) => setEditForm((f) => ({ ...f, phone: e.target.value }))}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500"
                     placeholder="Optional"
                   />
                 </div>
@@ -813,7 +813,7 @@ export default function ManageUsersPage() {
                   <select
                     value={editForm.role}
                     onChange={(e) => setEditForm((f) => ({ ...f, role: e.target.value }))}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500"
                   >
                     <option value="traveller">Traveller</option>
                     <option value="host">Host</option>
@@ -827,7 +827,7 @@ export default function ManageUsersPage() {
                     type="checkbox"
                     checked={editForm.enabled}
                     onChange={(e) => setEditForm((f) => ({ ...f, enabled: e.target.checked }))}
-                    className="rounded border-gray-300 text-purple-600 focus:ring-purple-500"
+                    className="rounded border-gray-300 text-forest-600 focus:ring-forest-500"
                   />
                   Account active (uncheck to ban)
                 </label>
@@ -844,7 +844,7 @@ export default function ManageUsersPage() {
                   type="button"
                   onClick={handleSaveEdit}
                   disabled={savingEdit}
-                  className="px-4 py-2 rounded-lg bg-purple-600 text-white font-semibold hover:bg-purple-700 disabled:opacity-50"
+                  className="px-4 py-2 rounded-lg bg-forest-600 text-white font-semibold hover:bg-forest-700 disabled:opacity-50"
                 >
                   {savingEdit ? 'Saving…' : 'Save changes'}
                 </button>

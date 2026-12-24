@@ -1160,7 +1160,7 @@ export default function ProfilePage() {
             id="host-payout-settings"
             className="mt-8 bg-gray-900 border border-gray-800 rounded-xl overflow-hidden scroll-mt-24"
           >
-            <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-4 sm:p-6">
+            <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-4 sm:p-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-4 min-w-0">
                   <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center shrink-0">
@@ -1204,7 +1204,7 @@ export default function ProfilePage() {
                       <AlertTriangle className="text-amber-500 flex-shrink-0 mt-0.5" size={20} />
                       <div>
                         <p className="text-amber-400 font-medium">Payout Account Not Set Up</p>
-                        <p className="text-amber-400/70 text-sm">Please add your bank details to receive payouts from VibesBnB.</p>
+                        <p className="text-amber-400 text-sm">Please add your bank details to receive payouts from VibesBnB.</p>
                       </div>
                     </>
                   )}

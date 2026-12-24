@@ -51,13 +51,13 @@ const categoryInfo = {
   traveller: {
     title: 'Traveller',
     icon: '✈️',
-    color: 'from-blue-500 to-blue-600',
+    color: 'from-blue-600 to-blue-700 dark:from-blue-500 dark:to-blue-600',
     description: 'Sign up to discover amazing wellness-friendly stays worldwide',
   },
   service_host: {
     title: 'Service Host',
     icon: '🧘',
-    color: 'from-purple-500 to-purple-600',
+    color: 'from-purple-600 to-purple-700 dark:from-purple-500 dark:to-purple-600',
     description: 'Sign up to offer your wellness services to travelers',
   },
   dispensary: {
@@ -276,7 +276,7 @@ export default function EarlyAccessPage() {
   const info = categoryInfo[category];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 dark:to-black text-white">
       {/* Background effects */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 -left-48 w-96 h-96 bg-green-500/10 rounded-full blur-3xl animate-pulse"></div>
@@ -321,7 +321,7 @@ export default function EarlyAccessPage() {
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 transition-all"
+                  className="w-full bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl dark:placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 transition-all"
                   placeholder="Enter your full name"
                 />
               </div>
@@ -335,7 +335,7 @@ export default function EarlyAccessPage() {
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 transition-all"
+                  className="w-full bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl dark:placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 transition-all"
                   placeholder="your@email.com"
                 />
               </div>
@@ -349,7 +349,7 @@ export default function EarlyAccessPage() {
                   required
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 transition-all"
+                  className="w-full bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl dark:placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 transition-all"
                   placeholder="+1 (555) 000-0000"
                 />
               </div>
@@ -391,7 +391,7 @@ export default function EarlyAccessPage() {
                         ref={autocompleteInputRef}
                         type="text"
                         placeholder="Start typing your address or business name..."
-                        className="w-full bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 transition-all"
+                        className="w-full bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl dark:placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 transition-all"
                       />
                       {locationData.address && (
                         <div className="mt-2 p-3 bg-green-500/10 border border-green-500/30 rounded-lg">
@@ -417,7 +417,7 @@ export default function EarlyAccessPage() {
                           type="text"
                           value={locationData.address || ''}
                           onChange={(e) => setLocationData({ ...locationData, address: e.target.value, manualEntry: true })}
-                          className="w-full bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 transition-all"
+                          className="w-full bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl dark:placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 transition-all"
                           placeholder="Enter your address"
                         />
                       </div>
@@ -432,7 +432,7 @@ export default function EarlyAccessPage() {
                             required
                             value={locationData.latitude || ''}
                             onChange={(e) => setLocationData({ ...locationData, latitude: parseFloat(e.target.value), manualEntry: true })}
-                            className="w-full bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 transition-all"
+                            className="w-full bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl dark:placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 transition-all"
                             placeholder="e.g., 37.7749"
                           />
                         </div>
@@ -446,7 +446,7 @@ export default function EarlyAccessPage() {
                             required
                             value={locationData.longitude || ''}
                             onChange={(e) => setLocationData({ ...locationData, longitude: parseFloat(e.target.value), manualEntry: true })}
-                            className="w-full bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 transition-all"
+                            className="w-full bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl dark:placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 transition-all"
                             placeholder="e.g., -122.4194"
                           />
                         </div>
@@ -498,7 +498,7 @@ export default function EarlyAccessPage() {
                           required={hasAirbnb}
                           value={airbnbData.listingUrl || ''}
                           onChange={(e) => setAirbnbData({ ...airbnbData, listingUrl: e.target.value })}
-                          className="w-full bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent placeholder-gray-500 transition-all"
+                          className="w-full bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl dark:placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent placeholder-gray-500 transition-all"
                           placeholder="https://www.airbnb.com/rooms/..."
                         />
                         <p className="text-xs text-gray-500 mt-2">
@@ -609,13 +609,13 @@ export default function EarlyAccessPage() {
                         value={currentService}
                         onChange={(e) => setCurrentService(e.target.value)}
                         onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addService())}
-                        className="flex-1 bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent placeholder-gray-500 transition-all"
+                        className="flex-1 bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl dark:placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent placeholder-gray-500 transition-all"
                         placeholder="e.g., Yoga, Massage, Meditation"
                       />
                       <button
                         type="button"
                         onClick={addService}
-                        className="px-6 py-3 bg-purple-500 hover:bg-purple-600 rounded-xl font-medium transition-all"
+                        className="px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-medium transition-all"
                       >
                         Add
                       </button>
@@ -655,13 +655,13 @@ export default function EarlyAccessPage() {
                         value={currentArea}
                         onChange={(e) => setCurrentArea(e.target.value)}
                         onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addArea())}
-                        className="flex-1 bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent placeholder-gray-500 transition-all"
+                        className="flex-1 bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl dark:placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent placeholder-gray-500 transition-all"
                         placeholder="e.g., San Francisco, Bay Area"
                       />
                       <button
                         type="button"
                         onClick={addArea}
-                        className="px-6 py-3 bg-purple-500 hover:bg-purple-600 rounded-xl font-medium transition-all"
+                        className="px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-medium transition-all"
                       >
                         Add
                       </button>
@@ -701,13 +701,13 @@ export default function EarlyAccessPage() {
                         value={currentPincode}
                         onChange={(e) => setCurrentPincode(e.target.value)}
                         onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addPincode())}
-                        className="flex-1 bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent placeholder-gray-500 transition-all"
+                        className="flex-1 bg-white/10 border border-white/20 text-white px-4 py-3 rounded-xl dark:placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent placeholder-gray-500 transition-all"
                         placeholder="e.g., 94102, 10001"
                       />
                       <button
                         type="button"
                         onClick={addPincode}
-                        className="px-6 py-3 bg-purple-500 hover:bg-purple-600 rounded-xl font-medium transition-all"
+                        className="px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-medium transition-all"
                       >
                         Add
                       </button>
@@ -739,7 +739,7 @@ export default function EarlyAccessPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className={`w-full bg-gradient-to-r ${info.color} text-white font-semibold py-4 rounded-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 shadow-lg mt-6`}
+                className={`w-full dark:brightness-90 bg-gradient-to-r ${info.color} text-white font-semibold py-4 rounded-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 shadow-lg mt-6`}
               >
                 {isLoading ? (
                   <span className="flex items-center justify-center">

@@ -310,7 +310,7 @@ export default function ManagePayoutPage() {
             onClick={() => setMainTab('accounts')}
             className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition ${
               mainTab === 'accounts'
-                ? 'border-purple-600 text-purple-700'
+                ? 'border-forest-600 text-forest-700'
                 : 'border-transparent text-gray-500 hover:text-gray-800'
             }`}
           >
@@ -321,7 +321,7 @@ export default function ManagePayoutPage() {
             onClick={() => setMainTab('transfers')}
             className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition ${
               mainTab === 'transfers'
-                ? 'border-purple-600 text-purple-700'
+                ? 'border-forest-600 text-forest-700'
                 : 'border-transparent text-gray-500 hover:text-gray-800'
             }`}
           >
@@ -340,7 +340,7 @@ export default function ManagePayoutPage() {
                     placeholder="Search hosts or banks..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                    className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-forest-500 focus:border-transparent"
                   />
                 </div>
                 <select
@@ -348,7 +348,7 @@ export default function ManagePayoutPage() {
                   onChange={(e) =>
                     setStatusFilter(e.target.value as 'all' | 'pending' | 'approved' | 'rejected')
                   }
-                  className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-forest-500 focus:border-transparent"
                 >
                   <option value="all">All Status</option>
                   <option value="pending">Pending</option>
@@ -482,13 +482,13 @@ export default function ManagePayoutPage() {
                     placeholder="Search host, property, booking, or transfer ref..."
                     value={transferSearch}
                     onChange={(e) => setTransferSearch(e.target.value)}
-                    className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                    className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-forest-500 focus:border-transparent"
                   />
                 </div>
                 <select
                   value={transferStatus}
                   onChange={(e) => setTransferStatus(e.target.value as TransferStatusFilter)}
-                  className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-forest-500 focus:border-transparent"
                 >
                   <option value="pending">Pending</option>
                   <option value="paid">Paid</option>

@@ -273,7 +273,7 @@ export function Header() {
                     aria-pressed={!isInHostingMode}
                     aria-label="Switch to traveling — browse and book"
                   >
-                    <Plane size={12} className={!isInHostingMode ? 'text-[#FAF3EA] dark:text-black' : 'text-[#B8A487] dark:text-gray-500'} />
+                    <Plane size={12} className={!isInHostingMode ? 'text-[#FAF3EA] dark:text-black' : 'text-[#6B5346] dark:text-gray-500'} />
                     Travel
                   </button>
                   <button
@@ -289,7 +289,7 @@ export function Header() {
                         : 'Become a host'
                     }
                   >
-                    <Building size={12} className={isInHostingMode ? 'text-[#FAF3EA] dark:text-black' : 'text-[#B8A487] dark:text-gray-500'} />
+                    <Building size={12} className={isInHostingMode ? 'text-[#FAF3EA] dark:text-black' : 'text-[#6B5346] dark:text-gray-500'} />
                     Host
                   </button>
                 </div>
@@ -309,7 +309,7 @@ export function Header() {
                     aria-pressed={!isInHostingMode}
                     aria-label="Switch to traveling"
                   >
-                    <Plane size={14} className={!isInHostingMode ? 'text-[#FAF3EA] dark:text-black' : 'text-[#B8A487] dark:text-gray-500'} />
+                    <Plane size={14} className={!isInHostingMode ? 'text-[#FAF3EA] dark:text-black' : 'text-[#6B5346] dark:text-gray-500'} />
                     Traveling
                   </button>
                   <button
@@ -321,7 +321,7 @@ export function Header() {
                     aria-pressed={isInHostingMode}
                     aria-label={hasHostOrSupportAccess ? 'Switch to hosting' : 'Become a host'}
                   >
-                    <Building size={14} className={isInHostingMode ? 'text-[#FAF3EA] dark:text-black' : 'text-[#B8A487] dark:text-gray-500'} />
+                    <Building size={14} className={isInHostingMode ? 'text-[#FAF3EA] dark:text-black' : 'text-[#6B5346] dark:text-gray-500'} />
                     Hosting
                   </button>
                 </div>

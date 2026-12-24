@@ -304,13 +304,13 @@ export default function ManageReservationsPage() {
                 placeholder="Search by guest, email, phone, or property..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent"
               />
             </div>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent"
             >
               <option value="all">All Status</option>
               <option value="pending_approval">Pending Approval</option>
@@ -379,7 +379,7 @@ export default function ManageReservationsPage() {
                           {reservation.user_email ? (
                             <a
                               href={`mailto:${reservation.user_email}`}
-                              className="mt-1 flex items-center gap-1.5 text-sm text-purple-600 hover:text-purple-800"
+                              className="mt-1 flex items-center gap-1.5 text-sm text-forest-600 hover:text-forest-800"
                             >
                               <Mail className="w-3.5 h-3.5 shrink-0" />
                               {reservation.user_email}

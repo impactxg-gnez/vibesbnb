@@ -32,7 +32,7 @@ export function BrowseByVibe() {
     <div className="container mx-auto px-4 sm:px-6 pb-24">
       <div className="flex items-center justify-between mb-6 sm:mb-10">
         <h2 className="text-2xl sm:text-3xl font-bold text-[#193F25] dark:text-white tracking-tight">
-          Browse by <span className="text-[#B78438] dark:text-primary-500 italic">Type</span>
+          Browse by <span className="text-[#7A5520] dark:text-primary-500 italic">Type</span>
         </h2>
       </div>
 

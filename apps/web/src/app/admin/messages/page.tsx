@@ -164,7 +164,7 @@ export default function MessagesPage() {
                 placeholder="Search conversations..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent"
               />
             </div>
           </div>
@@ -183,7 +183,7 @@ export default function MessagesPage() {
                   key={conv.id}
                   onClick={() => selectConversation(conv)}
                   className={`w-full p-4 text-left border-b border-gray-200 hover:bg-gray-50 transition ${
-                    selectedConversation?.id === conv.id ? 'bg-purple-50' : ''
+                    selectedConversation?.id === conv.id ? 'bg-forest-50' : ''
                   }`}
                 >
                   <div className="flex items-center gap-2 mb-1">
@@ -193,7 +193,7 @@ export default function MessagesPage() {
                     </span>
                   </div>
                   {conv.properties?.name && (
-                    <p className="text-xs text-purple-600 mb-1 truncate">{conv.properties.name}</p>
+                    <p className="text-xs text-forest-600 mb-1 truncate">{conv.properties.name}</p>
                   )}
                   <p className="text-sm text-gray-500 truncate">
                     {conv.last_message || 'No messages yet'}
@@ -250,7 +250,7 @@ export default function MessagesPage() {
                         <div
                           className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
                             isHost
-                              ? 'bg-purple-100 text-purple-900'
+                              ? 'bg-forest-100 text-forest-900'
                               : 'bg-gray-100 text-gray-900'
                           }`}
                         >

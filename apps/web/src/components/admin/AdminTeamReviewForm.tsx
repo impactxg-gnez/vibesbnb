@@ -93,7 +93,7 @@ export function AdminTeamReviewForm({
         value={comment}
         onChange={(e) => setComment(e.target.value)}
         rows={4}
-        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-gray-900 text-sm resize-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-gray-900 text-sm resize-none focus:ring-2 focus:ring-forest-500 focus:border-transparent"
         placeholder="Write the official VibesBNB review…"
         required
       />
@@ -101,7 +101,7 @@ export function AdminTeamReviewForm({
       <button
         type="submit"
         disabled={submitting}
-        className="mt-3 w-full px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition text-sm font-semibold disabled:opacity-50 flex items-center justify-center gap-2"
+        className="mt-3 w-full px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition text-sm font-semibold disabled:opacity-50 flex items-center justify-center gap-2"
       >
         {submitting ? (
           <>

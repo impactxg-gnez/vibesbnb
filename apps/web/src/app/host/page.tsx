@@ -52,7 +52,7 @@ const HOST_FEATURES = [
     description:
       'Set custom nightly rates for specific weekends, holidays, or local events, and block dates anytime.',
     accentBg: 'bg-[#B78438]/15 dark:bg-amber-500/10',
-    accentText: 'text-[#9A6A22] dark:text-amber-400',
+    accentText: 'text-[#7A5520] dark:text-amber-400',
   },
   {
     icon: Leaf,
@@ -161,37 +161,37 @@ function HostEarningsCalculator() {
           <TrendingUp className="w-3.5 h-3.5" />
           Earnings Estimator
         </div>
-        <span className="text-xs font-semibold text-[#51372B]/70 dark:text-gray-400">
+        <span className="text-xs font-semibold text-[#51372B]/85 dark:text-gray-400">
           {100 - HOST_FEE_PERCENT}% host payout
         </span>
       </div>
 
       {/* Main Net Estimate Display */}
       <div className="rounded-2xl bg-[#FAF3EA] dark:bg-gray-800/80 border border-[#51372B]/10 dark:border-white/10 p-5 mb-6">
-        <div className="text-xs font-bold uppercase tracking-wider text-[#51372B]/70 dark:text-gray-400">
+        <div className="text-xs font-bold uppercase tracking-wider text-[#51372B]/85 dark:text-gray-400">
           Estimated monthly take-home
         </div>
         <div className="mt-1 flex items-baseline gap-2">
           <span className="text-4xl sm:text-5xl font-black tracking-tight text-[#193F25] dark:text-emerald-400 tabular-nums">
             {formatCurrency(netMonthly)}
           </span>
-          <span className="text-sm font-semibold text-[#51372B]/75 dark:text-gray-300">/ month</span>
+          <span className="text-sm font-semibold text-[#51372B]/85 dark:text-gray-300">/ month</span>
         </div>
         <div className="mt-3 pt-3 border-t border-[#51372B]/10 dark:border-white/10 grid grid-cols-3 gap-2 text-xs">
           <div>
-            <span className="block text-[#51372B]/65 dark:text-gray-400">Gross rent</span>
+            <span className="block text-[#51372B]/85 dark:text-gray-400">Gross rent</span>
             <strong className="font-bold text-[#51372B] dark:text-white tabular-nums">
               {formatCurrency(grossMonthly)}
             </strong>
           </div>
           <div>
-            <span className="block text-[#51372B]/65 dark:text-gray-400">Host fee ({HOST_FEE_PERCENT}%)</span>
+            <span className="block text-[#51372B]/85 dark:text-gray-400">Host fee ({HOST_FEE_PERCENT}%)</span>
             <strong className="font-bold text-[#51372B] dark:text-white tabular-nums">
               -{formatCurrency(hostFee)}
             </strong>
           </div>
           <div>
-            <span className="block text-[#51372B]/65 dark:text-gray-400">Annual est.</span>
+            <span className="block text-[#51372B]/85 dark:text-gray-400">Annual est.</span>
             <strong className="font-bold text-[#193F25] dark:text-emerald-400 tabular-nums">
               {formatCurrency(annualEstimate)}
             </strong>
@@ -201,7 +201,7 @@ function HostEarningsCalculator() {
 
       {/* Quick Presets */}
       <div className="mb-5">
-        <span className="block text-xs font-bold uppercase tracking-wider text-[#51372B]/70 dark:text-gray-400 mb-2">
+        <span className="block text-xs font-bold uppercase tracking-wider text-[#51372B]/85 dark:text-gray-400 mb-2">
           Try a typical space
         </span>
         <div className="grid grid-cols-3 gap-2">
@@ -271,7 +271,7 @@ function HostEarningsCalculator() {
         </div>
       </div>
 
-      <p className="mt-4 text-[11px] leading-relaxed text-[#51372B]/65 dark:text-gray-400">
+      <p className="mt-4 text-[11px] leading-relaxed text-[#51372B]/85 dark:text-gray-400">
         Illustrative estimate based on your selected nightly rate and booked nights after the {HOST_FEE_PERCENT}% host
         service fee (excludes cleaning fees and taxes).
       </p>
@@ -306,7 +306,7 @@ export default function HostPage() {
       <div className="min-h-screen bg-[#FAF3EA] dark:bg-gray-950 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#193F25] dark:border-emerald-500 mx-auto mb-4" />
-          <p className="text-[#51372B]/75 dark:text-gray-400 font-medium">Redirecting to host dashboard...</p>
+          <p className="text-[#51372B]/85 dark:text-gray-400 font-medium">Redirecting to host dashboard...</p>
         </div>
       </div>
     );
@@ -338,7 +338,7 @@ export default function HostPage() {
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-[#193F25] dark:text-white">
                 Share your sanctuary.{' '}
-                <span className="text-[#B78438] dark:text-emerald-400">Keep {100 - HOST_FEE_PERCENT}% of the stay.</span>
+                <span className="text-[#7A5520] dark:text-emerald-400">Keep {100 - HOST_FEE_PERCENT}% of the stay.</span>
               </h1>
 
               <p className="text-base sm:text-lg text-[#51372B]/80 dark:text-gray-300 leading-relaxed max-w-xl">
@@ -371,7 +371,7 @@ export default function HostPage() {
                   Instant host activation
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Zap className="w-4 h-4 text-[#B78438] dark:text-emerald-400 shrink-0" />
+                  <Zap className="w-4 h-4 text-[#7A5520] dark:text-emerald-400 shrink-0" />
                   1-click Airbnb import
                 </span>
                 <span className="inline-flex items-center gap-1.5">
@@ -405,13 +405,13 @@ export default function HostPage() {
       {/* 2. Platform Advantages Bento Grid */}
       <section className="container mx-auto px-4 sm:px-6 py-12 sm:py-16 max-w-6xl">
         <div className="max-w-2xl mb-10">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#B78438] dark:text-emerald-400">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#7A5520] dark:text-emerald-400">
             Built for modern hosts
           </span>
           <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#193F25] dark:text-white">
             Why host on VibesBNB?
           </h2>
-          <p className="mt-3 text-base text-[#51372B]/75 dark:text-gray-300 leading-relaxed">
+          <p className="mt-3 text-base text-[#51372B]/85 dark:text-gray-300 leading-relaxed">
             Every tool in the host dashboard is designed to give you clear policy control, competitive payouts, and
             fast listing setup.
           </p>
@@ -435,7 +435,7 @@ export default function HostPage() {
                   <Icon className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-bold text-[#193F25] dark:text-white mb-2">{feature.title}</h3>
-                <p className="text-sm text-[#51372B]/75 dark:text-gray-300 leading-relaxed">{feature.description}</p>
+                <p className="text-sm text-[#51372B]/85 dark:text-gray-300 leading-relaxed">{feature.description}</p>
               </motion.div>
             );
           })}
@@ -447,7 +447,7 @@ export default function HostPage() {
         <div className="bg-white dark:bg-gray-900 border border-[#51372B]/15 dark:border-white/10 rounded-[2rem] p-6 sm:p-10 lg:p-12 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B78438]/15 dark:bg-amber-500/15 text-[#9A6A22] dark:text-amber-300 text-xs font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B78438]/15 dark:bg-amber-500/15 text-[#7A5520] dark:text-amber-300 text-xs font-bold uppercase tracking-wider">
                 <Link2 className="w-3.5 h-3.5" />
                 Switch without rebuilding
               </div>
@@ -506,7 +506,7 @@ export default function HostPage() {
                 {/* Day-by-Day Calendar Pricing Mock */}
                 <div className="rounded-2xl bg-white dark:bg-gray-900 border border-[#51372B]/10 dark:border-white/10 p-4">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#51372B]/70 dark:text-gray-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#51372B]/85 dark:text-gray-400">
                       Calendar &amp; Daily Pricing
                     </span>
                     <span className="text-[11px] font-semibold text-[#193F25] dark:text-emerald-400">
@@ -519,13 +519,13 @@ export default function HostPage() {
                         key={slot.date}
                         className={`rounded-xl p-2 border transition-colors ${
                           slot.blocked
-                            ? 'bg-gray-100 dark:bg-gray-800 border-gray-200 dark:border-gray-700 opacity-60'
+                            ? 'bg-gray-100 dark:bg-gray-800 border-gray-200 dark:border-gray-700'
                             : slot.highlight
                             ? 'bg-[#193F25]/10 dark:bg-emerald-500/15 border-[#193F25]/35 dark:border-emerald-500/40'
                             : 'bg-[#FAF3EA]/60 dark:bg-gray-800/50 border-[#51372B]/10 dark:border-white/10'
                         }`}
                       >
-                        <div className="text-[10px] font-bold uppercase text-[#51372B]/60 dark:text-gray-400">
+                        <div className="text-[10px] font-bold uppercase text-[#51372B] dark:text-gray-400">
                           {slot.day}
                         </div>
                         <div className="text-xs font-extrabold text-[#51372B] dark:text-white mt-0.5">{slot.date}</div>
@@ -554,7 +554,7 @@ export default function HostPage() {
                     Guest ID Required
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-gray-900 border border-[#51372B]/10 dark:border-white/10 text-xs font-semibold text-[#51372B] dark:text-gray-200">
-                    <Clock className="w-3.5 h-3.5 text-[#B78438] dark:text-amber-400" />
+                    <Clock className="w-3.5 h-3.5 text-[#7A5520] dark:text-amber-400" />
                     Instant Approval
                   </span>
                 </div>
@@ -567,7 +567,7 @@ export default function HostPage() {
       {/* 4. 3-Step Visual Launch Timeline */}
       <section className="container mx-auto px-4 sm:px-6 py-10 sm:py-14 max-w-6xl">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#B78438] dark:text-emerald-400">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#7A5520] dark:text-emerald-400">
             Simple onboarding
           </span>
           <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#193F25] dark:text-white">
@@ -586,7 +586,7 @@ export default function HostPage() {
                   {item.step}
                 </div>
                 <h3 className="text-xl font-bold text-[#193F25] dark:text-white mb-2.5">{item.title}</h3>
-                <p className="text-sm text-[#51372B]/75 dark:text-gray-300 leading-relaxed">{item.description}</p>
+                <p className="text-sm text-[#51372B]/85 dark:text-gray-300 leading-relaxed">{item.description}</p>
               </div>
             </div>
           ))}
@@ -600,7 +600,7 @@ export default function HostPage() {
           <div className="bg-white dark:bg-gray-900 border border-[#51372B]/15 dark:border-white/10 rounded-3xl p-7 sm:p-9 shadow-sm flex flex-col justify-between relative overflow-hidden">
             <div className="absolute -top-12 -right-12 w-36 h-36 bg-[#B78438]/15 dark:bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
             <div className="relative z-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B78438]/15 dark:bg-emerald-500/15 text-[#9A6A22] dark:text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B78438]/15 dark:bg-emerald-500/15 text-[#7A5520] dark:text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
                 <Gift className="w-3.5 h-3.5" />
                 Referral Dashboard
               </div>
@@ -660,7 +660,7 @@ export default function HostPage() {
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#193F25] dark:text-white">
             Frequently asked questions
           </h2>
-          <p className="mt-2 text-sm text-[#51372B]/75 dark:text-gray-300">
+          <p className="mt-2 text-sm text-[#51372B]/85 dark:text-gray-300">
             Quick answers before you create your first listing.
           </p>
         </div>
@@ -681,7 +681,7 @@ export default function HostPage() {
                 >
                   <span>{item.question}</span>
                   <ChevronDown
-                    className={`w-4 h-4 shrink-0 text-[#51372B]/70 dark:text-gray-400 transition-transform duration-200 ${
+                    className={`w-4 h-4 shrink-0 text-[#51372B]/85 dark:text-gray-400 transition-transform duration-200 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />

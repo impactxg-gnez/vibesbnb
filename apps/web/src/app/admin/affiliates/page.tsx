@@ -124,7 +124,7 @@ export default function AdminAffiliatesPage() {
               required
             />
           </label>
-          <button type="submit" className="px-4 py-2 bg-purple-700 text-white rounded">
+          <button type="submit" className="px-4 py-2 bg-forest-700 text-white rounded">
             Create affiliate
           </button>
         </form>

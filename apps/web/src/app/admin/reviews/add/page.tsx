@@ -76,7 +76,7 @@ export default function AddVibesbnbReviewPage() {
     return (
       <AdminLayout>
         <div className="flex items-center justify-center h-64 text-gray-600">
-          <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+          <Loader2 className="w-8 h-8 animate-spin text-forest-600" />
         </div>
       </AdminLayout>
     );
@@ -87,7 +87,7 @@ export default function AddVibesbnbReviewPage() {
       <div className="max-w-3xl mx-auto">
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-            <MessageSquarePlus className="w-6 h-6 text-purple-600" />
+            <MessageSquarePlus className="w-6 h-6 text-forest-600" />
             Add VibesBNB Review
           </h1>
           <p className="text-gray-600 mt-2">
@@ -106,7 +106,7 @@ export default function AddVibesbnbReviewPage() {
                 value={pickerQuery}
                 onChange={(e) => setPickerQuery(e.target.value)}
                 placeholder="Search by name, location, or ID…"
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-forest-500 focus:border-transparent"
               />
             </div>
 
@@ -126,7 +126,7 @@ export default function AddVibesbnbReviewPage() {
                         type="button"
                         onClick={() => setSelectedId(p.id)}
                         className={`w-full text-left px-3 py-2.5 text-sm transition ${
-                          active ? 'bg-purple-50 ring-inset ring-2 ring-purple-400' : 'hover:bg-gray-50'
+                          active ? 'bg-forest-50 ring-inset ring-2 ring-forest-400' : 'hover:bg-gray-50'
                         }`}
                       >
                         <div className="font-medium text-gray-900 truncate">{label}</div>
@@ -143,7 +143,7 @@ export default function AddVibesbnbReviewPage() {
               <select
                 value={selectedId}
                 onChange={(e) => setSelectedId(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-purple-500"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-forest-500"
               >
                 <option value="">Select a property…</option>
                 {properties.map((p) => (

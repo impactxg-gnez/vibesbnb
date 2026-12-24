@@ -188,7 +188,7 @@ export default function FeaturedRetreatsAdminPage() {
         )}
 
         <div className="bg-white rounded-lg shadow p-6 space-y-8">
-          <div className="rounded-lg border border-purple-100 bg-purple-50 px-4 py-3 text-sm text-purple-900">
+          <div className="rounded-lg border border-forest-100 bg-forest-50 px-4 py-3 text-sm text-forest-900">
             Home shows up to <strong>{FEATURED_VIBES_HOME_LIMIT}</strong> cards
             {propertyIds.length > 0
               ? ` · ${propertyIds.length} curated first, then highest-rated fillers if needed`
@@ -269,7 +269,7 @@ export default function FeaturedRetreatsAdminPage() {
                 onChange={(e) => setPickerQuery(e.target.value)}
                 placeholder="Search by name, location, or ID…"
                 disabled={propertyIds.length >= FEATURED_VIBES_HOME_LIMIT}
-                className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent disabled:bg-gray-50 disabled:text-gray-400"
+                className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent disabled:bg-gray-50 disabled:text-gray-400"
               />
             </div>
             <div className="max-h-48 overflow-y-auto border border-gray-200 rounded-lg divide-y divide-gray-100">
@@ -288,9 +288,9 @@ export default function FeaturedRetreatsAdminPage() {
                       addPropertyId(p.id);
                       setPickerQuery('');
                     }}
-                    className="w-full text-left px-3 py-2 hover:bg-purple-50 flex items-center gap-3 text-sm"
+                    className="w-full text-left px-3 py-2 hover:bg-forest-50 flex items-center gap-3 text-sm"
                   >
-                    <Plus className="w-4 h-4 text-purple-600 shrink-0" />
+                    <Plus className="w-4 h-4 text-forest-600 shrink-0" />
                     <span className="truncate font-medium text-gray-900">{p.name || p.title || p.id}</span>
                     <span className="text-xs text-gray-500 truncate ml-auto max-w-[140px]">{p.location}</span>
                   </button>
@@ -304,7 +304,7 @@ export default function FeaturedRetreatsAdminPage() {
                 onChange={(e) => setManualIdInput(e.target.value)}
                 placeholder="Or paste property ID"
                 disabled={propertyIds.length >= FEATURED_VIBES_HOME_LIMIT}
-                className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent font-mono text-sm disabled:bg-gray-50"
+                className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent font-mono text-sm disabled:bg-gray-50"
               />
               <button
                 type="button"
@@ -332,7 +332,7 @@ export default function FeaturedRetreatsAdminPage() {
               type="button"
               disabled={saving}
               onClick={handleSave}
-              className="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition disabled:opacity-50 flex items-center gap-2 font-semibold"
+              className="px-6 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition disabled:opacity-50 flex items-center gap-2 font-semibold"
             >
               <Save className="w-4 h-4" />
               {saving ? 'Saving…' : 'Save'}

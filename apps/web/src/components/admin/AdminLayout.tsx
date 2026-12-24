@@ -211,25 +211,25 @@ export function AdminLayout({ children }: AdminLayoutProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="admin-shell min-h-screen bg-gray-50 flex">
       {/* Sidebar */}
-      <aside className="w-64 bg-[#5B21B6] text-white flex flex-col fixed h-screen">
+      <aside className="w-64 bg-[#193F25] text-white flex flex-col fixed h-screen">
         {/* Logo */}
-        <div className="p-6 border-b border-purple-700">
+        <div className="p-6 border-b border-forest-700">
           <Link href="/admin" className="flex items-center space-x-2">
             <div className="w-8 h-8 flex items-center justify-center">
               <img src="/logo.png" alt="VibesBNB Logo" className="w-full h-full object-contain" />
             </div>
             <div>
               <div className="text-lg font-bold">Vibesbnb</div>
-              <div className="text-xs text-purple-200">Catch a vibe</div>
+              <div className="text-xs text-forest-200">Catch a vibe</div>
             </div>
           </Link>
         </div>
 
         {/* Welcome Section */}
-        <div className="p-4 border-b border-purple-700">
-          <div className="text-sm text-purple-200">Welcome, Admin</div>
+        <div className="p-4 border-b border-forest-700">
+          <div className="text-sm text-forest-200">Welcome, Admin</div>
         </div>
 
         {/* Navigation */}
@@ -240,8 +240,8 @@ export function AdminLayout({ children }: AdminLayoutProps) {
                 <>
                   <button
                     onClick={() => toggleExpanded(item.label)}
-                    className={`w-full flex items-center justify-between px-4 py-3 text-left hover:bg-purple-700 transition ${
-                      expandedItems.includes(item.label) ? 'bg-purple-700' : ''
+                    className={`w-full flex items-center justify-between px-4 py-3 text-left hover:bg-forest-700 transition ${
+                      expandedItems.includes(item.label) ? 'bg-forest-700' : ''
                     }`}
                   >
                     <div className="flex items-center space-x-3">
@@ -255,13 +255,13 @@ export function AdminLayout({ children }: AdminLayoutProps) {
                     )}
                   </button>
                   {expandedItems.includes(item.label) && (
-                    <div className="bg-purple-800">
+                    <div className="bg-forest-800">
                       {item.children.map((child) => (
                         <Link
                           key={child.label}
                           href={child.href || '#'}
-                          className={`flex items-center space-x-3 px-4 py-2 pl-12 text-sm hover:bg-purple-700 transition ${
-                            isActive(child.href) ? 'bg-purple-700' : ''
+                          className={`flex items-center space-x-3 px-4 py-2 pl-12 text-sm hover:bg-forest-700 transition ${
+                            isActive(child.href) ? 'bg-forest-700' : ''
                           }`}
                         >
                           {child.icon}
@@ -274,8 +274,8 @@ export function AdminLayout({ children }: AdminLayoutProps) {
               ) : (
                 <Link
                   href={item.href || '#'}
-                  className={`flex items-center justify-between px-4 py-3 hover:bg-purple-700 transition ${
-                    isActive(item.href) ? 'bg-purple-700 border-r-2 border-white' : ''
+                  className={`flex items-center justify-between px-4 py-3 hover:bg-forest-700 transition ${
+                    isActive(item.href) ? 'bg-forest-700 border-r-2 border-white' : ''
                   }`}
                 >
                   <div className="flex items-center space-x-3">

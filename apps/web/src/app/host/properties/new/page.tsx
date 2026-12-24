@@ -810,7 +810,7 @@ export default function NewPropertyPage() {
         </div>
 
         {/* Bulk Upload Option */}
-        <div className="bg-[#EDE9FE] border border-[#6D28D9]/40 rounded-2xl p-6 mb-8 dark:bg-gradient-to-r dark:from-purple-900/40 dark:to-blue-900/40 dark:border-purple-500/30">
+        <div className="bg-[#EDE9FE] border border-[#6D28D9]/40 rounded-2xl p-6 mb-8 dark:bg-gray-900 dark:bg-gradient-to-r dark:from-purple-900/40 dark:to-blue-900/40 dark:border-purple-500/30">
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 bg-[#DDD6FE] rounded-xl flex items-center justify-center flex-shrink-0 dark:bg-purple-500/20">
               <FileSpreadsheet className="text-[#5B21B6] dark:text-purple-400" size={24} />

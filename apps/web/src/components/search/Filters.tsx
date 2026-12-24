@@ -395,7 +395,7 @@ export default function Filters({
                 Minimum
               </label>
               <div className="relative group p-4 border border-white/10 rounded-full bg-white/5 flex items-baseline gap-1 focus-within:ring-2 focus-within:ring-rose-500/50 transition-all">
-                <span className="text-white font-bold opacity-50">$</span>
+                <span className="text-white font-bold opacity-80">$</span>
                 <input
                   type="number"
                   value={isFullSpan(minPrice, maxPrice) ? '' : minPrice}
@@ -421,7 +421,7 @@ export default function Filters({
                 Maximum
               </label>
               <div className="relative group p-4 border border-white/10 rounded-full bg-white/5 flex items-baseline gap-1 focus-within:ring-2 focus-within:ring-rose-500/50 transition-all">
-                <span className="text-white font-bold opacity-50 ml-auto">$</span>
+                <span className="text-white font-bold opacity-80 ml-auto">$</span>
                 <input
                   type="number"
                   value={isFullSpan(minPrice, maxPrice) ? '' : maxPrice}
@@ -664,7 +664,7 @@ export default function Filters({
             const cleared = handleReset();
             onApply(cleared);
           }}
-          className="text-white/40 font-black tracking-widest text-[10px] uppercase hover:text-white transition-all underline decoration-white/20 decoration-2 underline-offset-8"
+          className="text-white/80 font-black tracking-widest text-[10px] uppercase hover:text-white transition-all underline decoration-white/20 decoration-2 underline-offset-8"
         >
           Reset All
         </button>

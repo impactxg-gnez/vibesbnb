@@ -281,7 +281,7 @@ Check browser console for full details and property data.`;
             <button
               onClick={handleCleanupProperties}
               disabled={cleaningUp || grabbingImages}
-              className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              className="px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
             >
               <RefreshCw className={`w-4 h-4 ${cleaningUp ? 'animate-spin' : ''}`} />
               {cleaningUp ? 'Cleaning...' : 'Cleanup Properties'}
@@ -289,7 +289,7 @@ Check browser console for full details and property data.`;
             <button
               onClick={handleGrabImages}
               disabled={cleaningUp || grabbingImages}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              className="px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
             >
               <Image className={`w-4 h-4 ${grabbingImages ? 'animate-spin' : ''}`} />
               {grabbingImages ? 'Grabbing Images...' : 'Grab Images'}
@@ -300,7 +300,7 @@ Check browser console for full details and property data.`;
         {/* User Statistics - Top Row */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
           {/* Total Users */}
-          <div className="bg-gradient-to-br from-pink-500 to-red-500 rounded-lg p-6 text-white relative overflow-hidden">
+          <div className="bg-gradient-to-br from-forest-600 to-forest-500 rounded-lg p-6 text-white relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
             <div className="absolute bottom-0 right-0 w-24 h-24 bg-white opacity-10 rounded-full -mr-12 -mb-12"></div>
             <div className="relative z-10">
@@ -324,7 +324,7 @@ Check browser console for full details and property data.`;
           </div>
 
           {/* Last 24 hours Users */}
-          <div className="bg-gradient-to-br from-orange-500 to-yellow-500 rounded-lg p-6 text-white relative overflow-hidden">
+          <div className="bg-gradient-to-br from-[#7a5220] to-[#96692a] rounded-lg p-6 text-white relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
             <div className="absolute bottom-0 right-0 w-24 h-24 bg-white opacity-10 rounded-full -mr-12 -mb-12"></div>
             <div className="relative z-10">
@@ -347,7 +347,7 @@ Check browser console for full details and property data.`;
           </div>
 
           {/* Last 30 days Users */}
-          <div className="bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg p-6 text-white relative overflow-hidden">
+          <div className="bg-gradient-to-br from-[#51372B] to-[#7a5543] rounded-lg p-6 text-white relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
             <div className="absolute bottom-0 right-0 w-24 h-24 bg-white opacity-10 rounded-full -mr-12 -mb-12"></div>
             <div className="relative z-10">
@@ -427,18 +427,18 @@ Check browser console for full details and property data.`;
           {/* Pending Profile Pictures */}
           <div 
             onClick={() => router.push('/admin/profile-pictures')}
-            className="group cursor-pointer bg-white rounded-lg p-6 shadow-sm border-2 border-purple-100 hover:border-purple-500 transition-all relative overflow-hidden"
+            className="group cursor-pointer bg-white rounded-lg p-6 shadow-sm border-2 border-forest-100 hover:border-forest-500 transition-all relative overflow-hidden"
           >
             {(statsData.profilePictures?.pending ?? 0) > 0 && (
-              <div className="absolute top-0 right-0 bg-purple-500 text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg animate-pulse">
+              <div className="absolute top-0 right-0 bg-forest-500 text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg animate-pulse">
                 ACTION REQUIRED
               </div>
             )}
             <div className="flex items-center justify-between mb-4">
-              <div className="p-3 bg-purple-100 rounded-lg group-hover:bg-purple-500 transition-colors">
-                <Camera className="w-6 h-6 text-purple-600 group-hover:text-white" />
+              <div className="p-3 bg-forest-100 rounded-lg group-hover:bg-forest-500 transition-colors">
+                <Camera className="w-6 h-6 text-forest-600 group-hover:text-white" />
               </div>
-              <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-purple-500 transform group-hover:translate-x-1 transition-all" />
+              <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-forest-500 transform group-hover:translate-x-1 transition-all" />
             </div>
             <div className="text-3xl font-bold text-gray-900 mb-1">{statsData.profilePictures?.pending || 0}</div>
             <div className="text-sm text-gray-600 font-medium">Pending Profile Pictures</div>

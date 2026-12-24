@@ -699,7 +699,7 @@ export default function ManageListingsPage() {
               onClick={handleMigrateSelectedPhotos}
               disabled={migratingAllPhotos || selectedPhotoIds.size === 0}
               title="Move base64 photos into storage for the listings you checked"
-              className="flex items-center gap-2 px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition disabled:opacity-50"
+              className="flex items-center gap-2 px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition disabled:opacity-50"
             >
               {migratingAllPhotos ? (
                 <Loader2 size={18} className="animate-spin" />
@@ -733,7 +733,7 @@ export default function ManageListingsPage() {
             <button
               onClick={handleSyncAllCoordinates}
               disabled={syncing}
-              className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition disabled:opacity-50"
+              className="flex items-center gap-2 px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition disabled:opacity-50"
             >
               {syncing ? <Loader2 size={18} className="animate-spin" /> : <Wand2 size={18} />}
               Sync All Coordinates
@@ -755,7 +755,7 @@ export default function ManageListingsPage() {
                     setSearchQuery(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent"
                 />
               </div>
             </div>
@@ -765,7 +765,7 @@ export default function ManageListingsPage() {
                 placeholder="City"
                 value={filters.city}
                 onChange={(e) => setFilters({ ...filters, city: e.target.value })}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent"
               />
             </div>
             <div>
@@ -774,7 +774,7 @@ export default function ManageListingsPage() {
                 placeholder="Min Price"
                 value={filters.minPrice}
                 onChange={(e) => setFilters({ ...filters, minPrice: e.target.value })}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent"
               />
             </div>
             <div>
@@ -784,7 +784,7 @@ export default function ManageListingsPage() {
                   setFilters({ ...filters, status: e.target.value });
                   setCurrentPage(1);
                 }}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent"
               >
                 <option value="all">All Status</option>
                 <option value="pending_approval">⏳ Pending Approval</option>
@@ -862,7 +862,7 @@ export default function ManageListingsPage() {
                 key={property.id}
                 className={`bg-white rounded-lg shadow-sm border overflow-hidden hover:shadow-md transition cursor-pointer ${
                   selectedProperty?.id === property.id
-                    ? 'border-purple-500 ring-2 ring-purple-200'
+                    ? 'border-forest-500 ring-2 ring-forest-200'
                     : selectedPhotoIds.has(property.id)
                       ? 'border-sky-400 ring-2 ring-sky-100'
                       : 'border-gray-200'
@@ -997,8 +997,8 @@ export default function ManageListingsPage() {
                       onClick={() => openPropertyManagement(property)}
                       className={`w-full px-3 py-2 rounded-lg transition text-sm flex items-center justify-center gap-1 ${
                         selectedProperty?.id === property.id
-                          ? 'bg-purple-100 text-purple-800 border border-purple-300'
-                          : 'bg-purple-600 text-white hover:bg-purple-700'
+                          ? 'bg-forest-100 text-forest-800 border border-forest-300'
+                          : 'bg-forest-600 text-white hover:bg-forest-700'
                       }`}
                     >
                       <PanelRight className="w-4 h-4" />
@@ -1017,7 +1017,7 @@ export default function ManageListingsPage() {
                         type="button"
                         onClick={() => openPropertyManagement(property)}
                         disabled={deletingId === property.id}
-                        className="flex-1 px-3 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition text-sm flex items-center justify-center gap-1 disabled:opacity-50"
+                        className="flex-1 px-3 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition text-sm flex items-center justify-center gap-1 disabled:opacity-50"
                       >
                         <Edit className="w-4 h-4" />
                         Edit
@@ -1034,7 +1034,7 @@ export default function ManageListingsPage() {
                             );
                           }
                         }}
-                        className="flex-1 px-3 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition text-sm text-center flex items-center justify-center gap-1"
+                        className="flex-1 px-3 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition text-sm text-center flex items-center justify-center gap-1"
                       >
                         <Edit className="w-4 h-4" />
                         Full editor
@@ -1069,7 +1069,7 @@ export default function ManageListingsPage() {
                 <span className="font-semibold">{Math.min(currentPage * pageSize, totalListings)}</span> of{' '}
                 <span className="font-semibold">{totalListings}</span> listing{totalListings === 1 ? '' : 's'}
               </span>
-              {isFetchingPage && <Loader2 className="w-4 h-4 animate-spin text-purple-600" />}
+              {isFetchingPage && <Loader2 className="w-4 h-4 animate-spin text-forest-600" />}
             </div>
 
             <div className="flex items-center gap-2">
@@ -1081,7 +1081,7 @@ export default function ManageListingsPage() {
                     setPageSize(Number(e.target.value));
                     setCurrentPage(1);
                   }}
-                  className="border border-gray-300 rounded-md px-2 py-1 text-sm bg-white focus:ring-2 focus:ring-purple-500"
+                  className="border border-gray-300 rounded-md px-2 py-1 text-sm bg-white focus:ring-2 focus:ring-forest-500"
                 >
                   <option value={25}>25</option>
                   <option value={50}>50</option>
@@ -1117,7 +1117,7 @@ export default function ManageListingsPage() {
                           disabled={isFetchingPage}
                           className={`w-8 h-8 rounded-lg text-sm font-medium transition ${
                             currentPage === p
-                              ? 'bg-purple-600 text-white shadow-sm'
+                              ? 'bg-forest-600 text-white shadow-sm'
                               : 'text-gray-700 hover:bg-gray-100'
                           }`}
                         >
@@ -1246,7 +1246,7 @@ export default function ManageListingsPage() {
                   type="button"
                   onClick={handleSaveQuickEdit}
                   disabled={savingQuickEdit || !editForm.name.trim()}
-                  className="w-full px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50 text-sm font-semibold"
+                  className="w-full px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 disabled:opacity-50 text-sm font-semibold"
                 >
                   {savingQuickEdit ? 'Saving…' : 'Save listing changes'}
                 </button>
@@ -1262,7 +1262,7 @@ export default function ManageListingsPage() {
                   type="button"
                   onClick={() => handleMigratePhotos(selectedProperty)}
                   disabled={migratingPhotos}
-                  className="w-full px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 disabled:opacity-50 text-sm font-semibold flex items-center justify-center gap-2"
+                  className="w-full px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 disabled:opacity-50 text-sm font-semibold flex items-center justify-center gap-2"
                 >
                   {migratingPhotos ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                   {migratingPhotos ? 'Moving photos…' : 'Move photos to storage'}
@@ -1300,7 +1300,7 @@ export default function ManageListingsPage() {
                 </Link>
                 <Link
                   href={`/admin/reviews?property=${selectedProperty.id}`}
-                  className="w-full px-3 py-2 border border-purple-200 text-purple-700 rounded-lg hover:bg-purple-50 text-sm text-center"
+                  className="w-full px-3 py-2 border border-forest-200 text-forest-700 rounded-lg hover:bg-forest-50 text-sm text-center"
                 >
                   View all reviews
                 </Link>

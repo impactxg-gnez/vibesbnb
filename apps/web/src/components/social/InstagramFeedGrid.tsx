@@ -85,7 +85,7 @@ export function InstagramFeedGrid({ initialPosts = ACTUAL_INSTAGRAM_POSTS }: Ins
             href={INSTAGRAM_PROFILE.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-xl sm:rounded-full text-xs font-bold bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600 hover:opacity-95 text-white transition-all shadow-md shadow-pink-500/20 hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-2 px-5 py-2 rounded-xl sm:rounded-full text-xs font-bold bg-gradient-to-r from-rose-600 via-pink-600 to-[#7e22ce] text-white hover:opacity-95 text-white transition-all shadow-md shadow-pink-500/20 hover:scale-105 active:scale-95"
           >
             <Instagram className="w-3.5 h-3.5" />
             <span>Follow</span>

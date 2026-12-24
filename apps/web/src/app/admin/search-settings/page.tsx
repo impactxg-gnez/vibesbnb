@@ -108,7 +108,7 @@ export default function SearchSettingsPage() {
               value={settings.defaultSearchLocation}
               onChange={(e) => setSettings({ ...settings, defaultSearchLocation: e.target.value })}
               placeholder="e.g., Miami, FL"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent"
             />
           </div>
 
@@ -121,7 +121,7 @@ export default function SearchSettingsPage() {
               onChange={(e) => setSettings({ ...settings, featuredLocations: e.target.value })}
               placeholder="Miami, FL&#10;Los Angeles, CA&#10;New York, NY"
               rows={6}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent"
             />
           </div>
 
@@ -136,7 +136,7 @@ export default function SearchSettingsPage() {
                 onChange={(e) => setSettings({ ...settings, minPrice: e.target.value })}
                 placeholder="0"
                 min="0"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent"
               />
             </div>
             <div>
@@ -149,7 +149,7 @@ export default function SearchSettingsPage() {
                 onChange={(e) => setSettings({ ...settings, maxPrice: e.target.value })}
                 placeholder="10000"
                 min="0"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent"
               />
             </div>
           </div>
@@ -165,7 +165,7 @@ export default function SearchSettingsPage() {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              className="px-6 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
             >
               <Save className="w-4 h-4" />
               {saving ? 'Saving...' : 'Save Settings'}
@@ -173,9 +173,9 @@ export default function SearchSettingsPage() {
           </div>
         </form>
 
-        <div className="mt-8 bg-purple-900/5 border border-purple-500/20 rounded-lg p-6">
+        <div className="mt-8 bg-forest-900/5 border border-forest-500/20 rounded-lg p-6">
           <div className="flex items-center gap-3 mb-4">
-            <Sparkles className="w-6 h-6 text-purple-600" />
+            <Sparkles className="w-6 h-6 text-forest-600" />
             <h2 className="text-xl font-bold text-gray-900">AI Vibe Search Management</h2>
           </div>
           <p className="text-gray-600 mb-6">
@@ -189,7 +189,7 @@ export default function SearchSettingsPage() {
             <button
               onClick={handleAiSync}
               disabled={syncing}
-              className="w-full sm:w-auto px-8 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition disabled:opacity-50 flex items-center justify-center gap-2 font-bold shadow-lg shadow-purple-200"
+              className="w-full sm:w-auto px-8 py-3 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition disabled:opacity-50 flex items-center justify-center gap-2 font-bold shadow-lg shadow-forest-200"
             >
               {syncing ? (
                 <>

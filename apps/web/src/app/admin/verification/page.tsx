@@ -201,7 +201,7 @@ export default function DocumentVerificationPage() {
             onChange={(e) =>
               setStatusFilter(e.target.value as typeof statusFilter)
             }
-            className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-purple-500"
+            className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-forest-500"
           >
             <option value="all">All</option>
             <option value="pending">Pending</option>
@@ -211,7 +211,7 @@ export default function DocumentVerificationPage() {
           <button
             type="button"
             onClick={() => loadDocuments()}
-            className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 text-sm"
+            className="px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 text-sm"
           >
             Refresh
           </button>
@@ -279,7 +279,7 @@ export default function DocumentVerificationPage() {
                           type="button"
                           disabled={openingDocId === doc.id || !doc.storage_path}
                           onClick={() => openDocument(doc)}
-                          className="text-purple-600 hover:text-purple-800 inline-flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="text-forest-600 hover:text-forest-800 inline-flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           <ExternalLink className="w-4 h-4" />
                           {openingDocId === doc.id ? 'Opening…' : 'Open'}

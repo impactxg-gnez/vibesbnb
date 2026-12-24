@@ -16,7 +16,7 @@ export function FeaturedVibesLoading() {
             Discover our hand-picked collection of properties designed for your ultimate wellness journey.
           </p>
         </div>
-        <span className="pointer-events-none flex items-center gap-2 text-primary-500/40 font-bold">
+        <span className="pointer-events-none flex items-center gap-2 text-primary-500/80 font-bold">
           View all properties
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />

@@ -285,7 +285,7 @@ export default function ReportManagementPage() {
                     setAppliedEnd(todayYmd());
                   }
                 }}
-                className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-forest-500 focus:border-transparent"
               >
                 <option value="day">Today</option>
                 <option value="week">Last 7 days</option>
@@ -296,7 +296,7 @@ export default function ReportManagementPage() {
               <button
                 onClick={handleExport}
                 disabled={exporting || !reportData}
-                className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition flex items-center gap-2 disabled:opacity-50"
+                className="px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition flex items-center gap-2 disabled:opacity-50"
               >
                 <Download className="w-5 h-5" />
                 {exporting ? 'Exporting…' : 'Download Excel'}
@@ -312,7 +312,7 @@ export default function ReportManagementPage() {
                     min={DAY_ZERO_YMD}
                     max={customEnd || todayYmd()}
                     onChange={(e) => setCustomStart(e.target.value)}
-                    className="px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                    className="px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 text-sm focus:ring-2 focus:ring-forest-500 focus:border-transparent"
                   />
                 </label>
                 <label className="flex flex-col gap-1 text-xs text-gray-600">
@@ -323,7 +323,7 @@ export default function ReportManagementPage() {
                     min={customStart || DAY_ZERO_YMD}
                     max={todayYmd()}
                     onChange={(e) => setCustomEnd(e.target.value)}
-                    className="px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                    className="px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 text-sm focus:ring-2 focus:ring-forest-500 focus:border-transparent"
                   />
                 </label>
                 <button
@@ -357,7 +357,7 @@ export default function ReportManagementPage() {
                 label="VibesBNB service fee"
                 value={money(s.service_fee)}
                 hint={`${reportData.service_fee_percent}% platform keep`}
-                icon={<Building2 className="w-5 h-5 text-purple-500" />}
+                icon={<Building2 className="w-5 h-5 text-forest-500" />}
               />
               <SummaryCard
                 label="Taxes to remit"
@@ -434,7 +434,7 @@ export default function ReportManagementPage() {
                           <td className="px-4 py-3 whitespace-nowrap text-gray-900">
                             {money(item.host_transfer)}
                           </td>
-                          <td className="px-4 py-3 whitespace-nowrap text-purple-700">
+                          <td className="px-4 py-3 whitespace-nowrap text-forest-700">
                             {money(item.service_fee)}
                           </td>
                           <td className="px-4 py-3 whitespace-nowrap text-amber-800">
@@ -502,7 +502,7 @@ export default function ReportManagementPage() {
                           </td>
                           <td className="px-4 py-3 whitespace-nowrap">{money(row.guest_total)}</td>
                           <td className="px-4 py-3 whitespace-nowrap">{money(row.host_transfer)}</td>
-                          <td className="px-4 py-3 whitespace-nowrap text-purple-700">
+                          <td className="px-4 py-3 whitespace-nowrap text-forest-700">
                             {money(row.service_fee)}
                           </td>
                           <td className="px-4 py-3 whitespace-nowrap text-amber-800">

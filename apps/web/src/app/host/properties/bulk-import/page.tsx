@@ -599,7 +599,7 @@ export default function BulkImportPage() {
                   </p>
                   <button
                     onClick={downloadTemplate}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-semibold text-sm transition"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold text-sm transition"
                   >
                     <Download size={16} />
                     Download Template
@@ -788,7 +788,7 @@ export default function BulkImportPage() {
                   Amenities and image URLs are pipe-separated (e.g. WiFi|Kitchen|Parking). Bathrooms may be decimals
                   (2.5) and must be between 0 and 20.
                 </p>
-                <p className="text-emerald-400/80 text-sm mt-2">
+                <p className="text-emerald-400 text-sm mt-2">
                   <strong>image_urls</strong> — pipe-separated HTTPS URLs (e.g. https://url1.jpg|https://url2.jpg)
                 </p>
               </div>
@@ -909,7 +909,7 @@ export default function BulkImportPage() {
                       {prop.imageUrls && prop.imageUrls.length > 0 && (
                         <span className="text-emerald-400">{prop.imageUrls.length} images</span>
                       )}
-                      <span className="text-emerald-400/80">{amenityList.length} amenities</span>
+                      <span className="text-emerald-400">{amenityList.length} amenities</span>
                     </div>
 
                     <button
