@@ -93,7 +93,7 @@ const LAUNCH_STEPS = [
     step: '01',
     title: 'Create your host account',
     description:
-      'Sign up and verify your email to unlock your host dashboard right away — no waitlist or manual approval gate.',
+      'Sign up to unlock your host dashboard right away — no waitlist or manual approval gate.',
   },
   {
     step: '02',
@@ -127,7 +127,7 @@ const HOST_FAQS = [
   {
     question: 'How quickly can my host account go live?',
     answer:
-      'Activation is instant. Once you create a host account and verify your email address, you have immediate access to your host dashboard without waiting for manual review.',
+      'Activation is instant. Once you create a host account, you have immediate access to your host dashboard without waiting for manual review.',
   },
   {
     question: 'Do I have to allow smoking indoors to host on VibesBNB?',
@@ -343,7 +343,7 @@ export default function HostPage() {
 
               <p className="text-base sm:text-lg text-[#51372B]/80 dark:text-gray-300 leading-relaxed max-w-xl">
                 Connect your space with respectful wellness and cannabis-friendly travelers. Create a host account,
-                verify your email for instant access, import listings in seconds, and stay in complete control of your
+                get instant access, import listings in seconds, and stay in complete control of your
                 house rules.
               </p>
 

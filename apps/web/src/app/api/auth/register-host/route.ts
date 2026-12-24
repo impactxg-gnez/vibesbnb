@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { isAdminEmail } from '@/lib/auth/isAdmin';
+import { validateSignupPhone } from '@/lib/auth/phone';
 import { validateSignupEmail } from '@/lib/auth/validateSignupEmail';
+import { syncProfileFromAuthUser } from '@/lib/supabase/syncProfileFromAuthUser';
 
 /**
- * Legacy: creates a host with a pre-confirmed email (admin client).
- * Prefer email signup via `signUp` on the signup page (verify email → host dashboard).
+ * Host signup: creates the account with a pre-confirmed email (admin client), so hosts
+ * skip email verification. Called by `signUp` in AuthContext, which then signs the host in.
  * Does not enqueue admin host approval; listings are still moderated separately.
  */
 export async function POST(req: NextRequest) {
@@ -31,6 +34,14 @@ export async function POST(req: NextRequest) {
     }
     const email = emailCheck.email;
 
+    // Admin access is granted by email address, so never confirm one without proof of ownership.
+    if (isAdminEmail(email)) {
+      return NextResponse.json(
+        { error: 'This email cannot be used to create a host account.' },
+        { status: 403 }
+      );
+    }
+
     if (!password || !name) {
       return NextResponse.json(
         { error: 'Email, password, and name are required.' },
@@ -41,6 +52,17 @@ export async function POST(req: NextRequest) {
     if (password.length < 6) {
       return NextResponse.json({ error: 'Password must be at least 6 characters.' }, { status: 400 });
     }
+
+    let phone: string | undefined;
+    if (typeof body.phone === 'string' && body.phone.trim()) {
+      const phoneCheck = validateSignupPhone(body.phone);
+      if (!phoneCheck.ok) {
+        return NextResponse.json({ error: phoneCheck.error }, { status: 400 });
+      }
+      phone = phoneCheck.phone;
+    }
+    const referralCode =
+      typeof body.referralCode === 'string' ? body.referralCode.trim().toUpperCase() : '';
 
     const admin = createClient(supabaseUrl, serviceKey, {
       auth: { autoRefreshToken: false, persistSession: false },
@@ -53,6 +75,8 @@ export async function POST(req: NextRequest) {
       user_metadata: {
         full_name: name,
         role: 'host',
+        ...(phone ? { phone } : {}),
+        ...(referralCode ? { referral_code: referralCode } : {}),
       },
     });
 
@@ -68,24 +92,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: msg }, { status: 400 });
     }
 
-    const userId = created.user.id;
+    await syncProfileFromAuthUser(created.user);
 
-    const { error: profileErr } = await admin.from('profiles').upsert(
-      {
-        id: userId,
-        full_name: name,
-        email,
-        role: 'host',
-        host_badge: 'vibesetter',
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: 'id' }
-    );
-    if (profileErr) {
-      console.warn('[register-host] profiles upsert:', profileErr);
-    }
-
-    return NextResponse.json({ success: true, userId });
+    return NextResponse.json({ success: true, userId: created.user.id });
   } catch (e: unknown) {
     console.error('[register-host]', e);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });

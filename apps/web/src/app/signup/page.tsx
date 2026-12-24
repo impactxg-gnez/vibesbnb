@@ -94,7 +94,7 @@ export default function SignupPage() {
       } else {
         toast.success(
           role === 'host'
-            ? 'Almost there — check your email to verify your account, then you’ll land on your host dashboard.'
+            ? 'Account created! Welcome to your host dashboard.'
             : 'Account created! Please check your email to verify your account.'
         );
       }
@@ -201,7 +201,9 @@ export default function SignupPage() {
                 autoComplete="email"
               />
               <p className="text-xs text-muted ml-1">
-                Use a real inbox you can access. We&apos;ll send a verification link — temporary or fake emails are not allowed.
+                {formData.accountType === 'host'
+                  ? 'Use a real inbox you can access — temporary or fake emails are not allowed.'
+                  : 'Use a real inbox you can access. We\'ll send a verification link — temporary or fake emails are not allowed.'}
               </p>
             </div>
 
@@ -223,7 +225,9 @@ export default function SignupPage() {
                 autoComplete="tel"
               />
               <p className="text-xs text-muted ml-1">
-                Required for booking. We&apos;ll send a one-time SMS code to verify it after you confirm your email.
+                {formData.accountType === 'host'
+                  ? 'Include your country code if you are outside the US or Canada.'
+                  : 'Required for booking. We\'ll send a one-time SMS code to verify it after you confirm your email.'}
               </p>
             </div>
 

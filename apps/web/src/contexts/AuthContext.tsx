@@ -740,6 +740,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     signUpInFlightRef.current = true;
 
+    // Hosts skip email verification: the server creates a confirmed account, then we sign in.
+    if (normalizedRole === 'host') {
+      try {
+        const res = await fetch('/api/auth/register-host', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: normalizedEmail, password, name, phone, referralCode }),
+        });
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          return { error: { message: payload?.error || 'Failed to create host account.' } };
+        }
+
+        const { error: signInError } = await signIn(normalizedEmail, password);
+        if (signInError) {
+          console.warn('[signUp] Host created but sign-in failed:', signInError.message);
+          router.push('/login');
+          return { error: { message: 'Your account was created. Please sign in to continue.' } };
+        }
+        return { error: null, data: { user: { id: payload.userId } } };
+      } finally {
+        signUpInFlightRef.current = false;
+      }
+    }
+
     let signUpResult: { error: any; data: any };
     try {
       signUpResult = await supabase.auth.signUp({
