@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { createServiceClient } from '@/lib/supabase/service';
 import {
   affiliateLinkForCode,
+  hostReferralLinkForCode,
   isReferralAffiliateEnabled,
   referralAffiliateConfig as config,
   referralLinkForCode,
@@ -1046,4 +1047,470 @@ export async function markAffiliatePayoutPaid(payoutId: string) {
     .update({ status: 'paid' })
     .eq('status', `payout:${payoutId}`);
   return { ok: true };
+}
+
+export async function recordReferralShare(params: {
+  userId: string;
+  channel?: string | null;
+  linkType?: string | null;
+  sharedUrl?: string | null;
+}) {
+  if (!isReferralAffiliateEnabled()) {
+    return { enabled: false as const, recorded: false };
+  }
+  const ensured = await ensureReferralLink(params.userId);
+  if (!ensured?.code) {
+    return { enabled: true as const, recorded: false };
+  }
+
+  const supabase = db();
+  const { data: linkRow } = await supabase
+    .from('referrals')
+    .select('id, code, status')
+    .eq('referrer_user_id', params.userId)
+    .is('referred_user_id', null)
+    .maybeSingle();
+
+  if (linkRow?.id && linkRow.status === 'link') {
+    await supabase
+      .from('referrals')
+      .update({ status: 'shared' })
+      .eq('id', linkRow.id)
+      .eq('status', 'link');
+  }
+
+  const channel = (params.channel || 'copy_link').trim().slice(0, 40);
+  const linkType = (params.linkType || 'guest').trim().slice(0, 20);
+  const sharedUrl = (params.sharedUrl || ensured.link).trim().slice(0, 500);
+
+  const { error } = await supabase.from('referral_link_events').insert({
+    referral_id: linkRow?.id || null,
+    referrer_user_id: params.userId,
+    code: linkRow?.code || ensured.code,
+    event_type: 'shared',
+    channel,
+    link_type: linkType,
+    shared_url: sharedUrl,
+  });
+
+  if (error && !quiet(error)) {
+    console.warn('[referrals] recordReferralShare event insert:', error.message);
+  }
+
+  return {
+    enabled: true as const,
+    recorded: true,
+    code: linkRow?.code || ensured.code,
+    link: ensured.link,
+    hostLink: ensured.hostLink,
+  };
+}
+
+export async function recordReferralClick(params: {
+  code: string;
+  linkType?: string | null;
+  ip?: string | null;
+  userAgent?: string | null;
+}) {
+  if (!isReferralAffiliateEnabled()) return;
+  const code = normalizeCode(params.code);
+  if (!code) return;
+  const supabase = db();
+
+  const { data: linkRow, error: linkErr } = await supabase
+    .from('referrals')
+    .select('id, referrer_user_id, code')
+    .eq('code', code)
+    .is('referred_user_id', null)
+    .maybeSingle();
+
+  if (linkErr || !linkRow?.referrer_user_id) return;
+
+  const { error } = await supabase.from('referral_link_events').insert({
+    referral_id: linkRow.id,
+    referrer_user_id: linkRow.referrer_user_id,
+    code: linkRow.code,
+    event_type: 'clicked',
+    channel: 'visit',
+    link_type: (params.linkType || 'guest').trim().slice(0, 20),
+    ip_hash: hashIp(params.ip || 'unknown'),
+    user_agent: (params.userAgent || '').slice(0, 300),
+  });
+
+  if (error && !quiet(error)) {
+    console.warn('[referrals] recordReferralClick insert:', error.message);
+  }
+}
+
+export type AdminReferralUserInfo = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  whatsapp: string | null;
+  role: string;
+  createdAt: string | null;
+};
+
+export type AdminReferralUsageRow = {
+  id: string;
+  referredUserId: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  role: string;
+  status: string;
+  bookingId: string | null;
+  bookingStatus: string | null;
+  bookingPaymentStatus: string | null;
+  bookingTotal: number | null;
+  checkIn: string | null;
+  checkOut: string | null;
+  createdAt: string;
+  completedAt: string | null;
+};
+
+export type AdminReferralLinkRow = {
+  id: string;
+  code: string;
+  guestLink: string;
+  hostLink: string;
+  linkStatus: 'used' | 'unused';
+  isUsed: boolean;
+  isShared: boolean;
+  rawStatus: string;
+  createdAt: string;
+  shareCount: number;
+  clickCount: number;
+  lastSharedAt: string | null;
+  lastShareChannel: string | null;
+  lastShareLinkType: string | null;
+  usageCount: number;
+  pendingCount: number;
+  completedCount: number;
+  voidCount: number;
+  totalCreditsAwarded: number;
+  initiator: AdminReferralUserInfo;
+  usages: AdminReferralUsageRow[];
+};
+
+async function loadAdminUserDirectory(supabase: SupabaseClient, userIds: string[]) {
+  const map = new Map<string, AdminReferralUserInfo>();
+  if (userIds.length === 0) return map;
+
+  const uniqueIds = Array.from(new Set(userIds.filter(Boolean)));
+
+  const { data: profiles } = await supabase
+    .from('profiles')
+    .select('id, full_name, email, phone, whatsapp, role, created_at')
+    .in('id', uniqueIds);
+
+  for (const p of profiles || []) {
+    map.set(String(p.id), {
+      id: String(p.id),
+      name: (p.full_name || '').trim() || (p.email || 'Unknown user'),
+      email: p.email || '',
+      phone: p.phone || null,
+      whatsapp: p.whatsapp || null,
+      role: p.role || 'traveller',
+      createdAt: p.created_at || null,
+    });
+  }
+
+  // Fill any gaps (users without a complete profiles row) from Supabase Auth admin
+  const missingOrIncomplete = uniqueIds.filter((id) => {
+    const entry = map.get(id);
+    return !entry || !entry.email || entry.name === 'Unknown user';
+  });
+
+  if (missingOrIncomplete.length > 0) {
+    const needed = new Set(missingOrIncomplete);
+    try {
+      let page = 1;
+      const perPage = 200;
+      while (page <= 5 && needed.size > 0) {
+        const { data, error } = await supabase.auth.admin.listUsers({ page, perPage });
+        if (error || !data?.users?.length) break;
+        for (const u of data.users) {
+          if (!needed.has(u.id)) continue;
+          needed.delete(u.id);
+          const existing = map.get(u.id);
+          const meta = (u.user_metadata || {}) as Record<string, unknown>;
+          const metaName = typeof meta.full_name === 'string' ? meta.full_name.trim() : '';
+          const metaPhone = typeof meta.phone === 'string' ? meta.phone.trim() : null;
+          const metaRole = typeof meta.role === 'string' ? meta.role : 'traveller';
+          map.set(u.id, {
+            id: u.id,
+            name: existing?.name && existing.name !== 'Unknown user'
+              ? existing.name
+              : metaName || u.email || 'Unknown user',
+            email: existing?.email || u.email || '',
+            phone: existing?.phone || u.phone || metaPhone || null,
+            whatsapp: existing?.whatsapp || null,
+            role: existing?.role || metaRole,
+            createdAt: existing?.createdAt || u.created_at || null,
+          });
+        }
+        if (data.users.length < perPage) break;
+        page += 1;
+      }
+    } catch (err) {
+      console.warn('[referrals] loadAdminUserDirectory auth lookup:', err);
+    }
+  }
+
+  return map;
+}
+
+export async function adminReferralsBoard() {
+  if (!isReferralAffiliateEnabled()) {
+    return {
+      enabled: false as const,
+      rows: [] as AdminReferralLinkRow[],
+      stats: {
+        totalLinks: 0,
+        usedLinks: 0,
+        unusedLinks: 0,
+        explicitlySharedLinks: 0,
+        totalSignups: 0,
+        completedReferrals: 0,
+        pendingReferrals: 0,
+        totalCreditsAwarded: 0,
+      },
+    };
+  }
+
+  try {
+    await settleMatureRewards();
+  } catch (err) {
+    console.warn('[referrals] adminReferralsBoard settle skipped:', err);
+  }
+
+  const supabase = db();
+  const { data: referralRows, error } = await supabase
+    .from('referrals')
+    .select('id, referrer_user_id, referred_user_id, code, status, booking_id, created_at, completed_at')
+    .order('created_at', { ascending: false })
+    .limit(2000);
+
+  if (error) {
+    if (quiet(error)) {
+      return {
+        enabled: true as const,
+        rows: [] as AdminReferralLinkRow[],
+        stats: {
+          totalLinks: 0,
+          usedLinks: 0,
+          unusedLinks: 0,
+          explicitlySharedLinks: 0,
+          totalSignups: 0,
+          completedReferrals: 0,
+          pendingReferrals: 0,
+          totalCreditsAwarded: 0,
+        },
+      };
+    }
+    throw error;
+  }
+
+  const allReferrals = referralRows || [];
+  const linkRows = allReferrals.filter((r) => !r.referred_user_id);
+  const claimRows = allReferrals.filter((r) => Boolean(r.referred_user_id));
+
+  const userIds = allReferrals.flatMap((r) =>
+    [r.referrer_user_id, r.referred_user_id].filter((id): id is string => Boolean(id))
+  );
+  const bookingIds = Array.from(
+    new Set(claimRows.map((r) => r.booking_id).filter((id): id is string => Boolean(id)))
+  );
+  const claimIds = claimRows.map((r) => r.id);
+
+  const [userDirectory, bookingsRes, creditsRes, eventsRes] = await Promise.all([
+    loadAdminUserDirectory(supabase, userIds),
+    bookingIds.length > 0
+      ? supabase
+          .from('bookings')
+          .select('id, status, payment_status, total_price, check_in, check_out')
+          .in('id', bookingIds)
+      : Promise.resolve({ data: [] }),
+    claimIds.length > 0
+      ? supabase
+          .from('referral_credits')
+          .select('source_referral_id, amount')
+          .in('source_referral_id', claimIds)
+          .gt('amount', 0)
+      : Promise.resolve({ data: [] }),
+    supabase
+      .from('referral_link_events')
+      .select('id, referrer_user_id, code, event_type, channel, link_type, created_at')
+      .order('created_at', { ascending: false })
+      .limit(5000),
+  ]);
+
+  const bookingMap = new Map(
+    (bookingsRes.data || []).map((b) => [String(b.id), b])
+  );
+  const creditByReferralId = new Map<string, number>();
+  for (const c of creditsRes.data || []) {
+    if (!c.source_referral_id) continue;
+    const key = String(c.source_referral_id);
+    creditByReferralId.set(key, (creditByReferralId.get(key) || 0) + (Number(c.amount) || 0));
+  }
+
+  const eventsByKey = new Map<
+    string,
+    {
+      shareCount: number;
+      clickCount: number;
+      lastSharedAt: string | null;
+      lastShareChannel: string | null;
+      lastShareLinkType: string | null;
+    }
+  >();
+
+  if (!eventsRes.error || !quiet(eventsRes.error)) {
+    for (const ev of eventsRes.data || []) {
+      const key = `${ev.referrer_user_id}|${normalizeCode(ev.code)}`;
+      const entry = eventsByKey.get(key) || {
+        shareCount: 0,
+        clickCount: 0,
+        lastSharedAt: null,
+        lastShareChannel: null,
+        lastShareLinkType: null,
+      };
+      if (ev.event_type === 'shared') {
+        entry.shareCount += 1;
+        if (!entry.lastSharedAt) {
+          entry.lastSharedAt = ev.created_at;
+          entry.lastShareChannel = ev.channel || null;
+          entry.lastShareLinkType = ev.link_type || null;
+        }
+      } else if (ev.event_type === 'clicked') {
+        entry.clickCount += 1;
+      }
+      eventsByKey.set(key, entry);
+    }
+  }
+
+  // Group link rows + ensure any claim without a parent link row still appears
+  const linkByKey = new Map<string, (typeof allReferrals)[number]>();
+  for (const linkRow of linkRows) {
+    const key = `${linkRow.referrer_user_id}|${normalizeCode(linkRow.code)}`;
+    if (!linkByKey.has(key)) {
+      linkByKey.set(key, linkRow);
+    }
+  }
+
+  const claimsByKey = new Map<string, (typeof allReferrals)>();
+  for (const claim of claimRows) {
+    const key = `${claim.referrer_user_id}|${normalizeCode(claim.code)}`;
+    const list = claimsByKey.get(key) || [];
+    list.push(claim);
+    claimsByKey.set(key, list);
+    if (!linkByKey.has(key)) {
+      linkByKey.set(key, {
+        ...claim,
+        referred_user_id: null,
+        status: 'shared',
+        booking_id: null,
+      });
+    }
+  }
+
+  const rows: AdminReferralLinkRow[] = [];
+  for (const [key, linkRow] of linkByKey) {
+    const code = normalizeCode(linkRow.code);
+    const referrerId = String(linkRow.referrer_user_id);
+    const initiator: AdminReferralUserInfo = userDirectory.get(referrerId) || {
+      id: referrerId,
+      name: 'Unknown user',
+      email: '',
+      phone: null,
+      whatsapp: null,
+      role: 'traveller',
+      createdAt: null,
+    };
+
+    const claims = claimsByKey.get(key) || [];
+    const usages: AdminReferralUsageRow[] = claims.map((claim) => {
+      const refId = String(claim.referred_user_id);
+      const refUser = userDirectory.get(refId);
+      const booking = claim.booking_id ? bookingMap.get(String(claim.booking_id)) : undefined;
+      return {
+        id: claim.id,
+        referredUserId: refId,
+        name: refUser?.name || 'Invited User',
+        email: refUser?.email || '',
+        phone: refUser?.phone || null,
+        role: refUser?.role || 'traveller',
+        status: claim.status || 'pending',
+        bookingId: claim.booking_id || null,
+        bookingStatus: booking?.status || null,
+        bookingPaymentStatus: booking?.payment_status || null,
+        bookingTotal: booking?.total_price != null ? Number(booking.total_price) : null,
+        checkIn: booking?.check_in || null,
+        checkOut: booking?.check_out || null,
+        createdAt: claim.created_at,
+        completedAt: claim.completed_at || null,
+      };
+    });
+
+    const events = eventsByKey.get(key);
+    const usageCount = usages.length;
+    const pendingCount = usages.filter((u) => u.status === 'pending').length;
+    const completedCount = usages.filter((u) => u.status === 'completed').length;
+    const voidCount = usages.filter((u) => u.status === 'void').length;
+    const totalCreditsAwarded = claims.reduce(
+      (sum, c) => sum + (creditByReferralId.get(String(c.id)) || 0),
+      0
+    );
+
+    const isUsed = usageCount > 0;
+    const shareCount = events?.shareCount || 0;
+    const clickCount = events?.clickCount || 0;
+    const isShared = linkRow.status === 'shared' || shareCount > 0 || isUsed;
+
+    rows.push({
+      id: linkRow.id,
+      code,
+      guestLink: referralLinkForCode(code),
+      hostLink: hostReferralLinkForCode(code),
+      linkStatus: isUsed ? 'used' : 'unused',
+      isUsed,
+      isShared,
+      rawStatus: linkRow.status || 'link',
+      createdAt: linkRow.created_at,
+      shareCount,
+      clickCount,
+      lastSharedAt: events?.lastSharedAt || null,
+      lastShareChannel: events?.lastShareChannel || null,
+      lastShareLinkType: events?.lastShareLinkType || null,
+      usageCount,
+      pendingCount,
+      completedCount,
+      voidCount,
+      totalCreditsAwarded,
+      initiator,
+      usages,
+    });
+  }
+
+  rows.sort((a, b) => {
+    const aTime = new Date(a.lastSharedAt || a.createdAt).getTime();
+    const bTime = new Date(b.lastSharedAt || b.createdAt).getTime();
+    return bTime - aTime;
+  });
+
+  const stats = {
+    totalLinks: rows.length,
+    usedLinks: rows.filter((r) => r.isUsed).length,
+    unusedLinks: rows.filter((r) => !r.isUsed).length,
+    explicitlySharedLinks: rows.filter((r) => r.isShared).length,
+    totalSignups: rows.reduce((sum, r) => sum + r.usageCount, 0),
+    completedReferrals: rows.reduce((sum, r) => sum + r.completedCount, 0),
+    pendingReferrals: rows.reduce((sum, r) => sum + r.pendingCount, 0),
+    totalCreditsAwarded: rows.reduce((sum, r) => sum + r.totalCreditsAwarded, 0),
+  };
+
+  return { enabled: true as const, rows, stats };
 }

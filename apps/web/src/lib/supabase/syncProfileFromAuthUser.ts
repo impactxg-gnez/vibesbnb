@@ -72,4 +72,20 @@ export async function syncProfileFromAuthUser(user: User | null | undefined) {
   if (error) {
     console.warn('[syncProfileFromAuthUser] profiles upsert:', error.message);
   }
+
+  const referralCode =
+    typeof meta.referral_code === 'string' ? meta.referral_code.trim().toUpperCase() : '';
+  if (referralCode) {
+    try {
+      const { claimReferralCode } = await import('@/lib/referrals/store');
+      await claimReferralCode({
+        userId: user.id,
+        email: contact.email || user.email || '',
+        code: referralCode,
+        createdAt: user.created_at,
+      });
+    } catch (claimError) {
+      console.warn('[syncProfileFromAuthUser] claimReferralCode:', claimError);
+    }
+  }
 }

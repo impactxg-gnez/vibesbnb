@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { isReferralAffiliateEnabledClient } from '@/lib/referrals/config';
+import { notifyReferralShare } from '@/lib/referrals/trackShare';
 import { Copy, Check, Users, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -74,6 +75,11 @@ export function AccountRewards({ mode = 'all' }: { mode?: 'all' | 'referral' | '
       await navigator.clipboard.writeText(linkToShare);
       setCopied(true);
       toast.success('Referral link copied!');
+      notifyReferralShare({
+        channel: 'copy_link',
+        linkType: summary.hostLink ? 'host' : 'guest',
+        sharedUrl: linkToShare,
+      });
       setTimeout(() => setCopied(false), 2000);
     } catch {
       toast.error('Failed to copy link');

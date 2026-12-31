@@ -835,6 +835,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         localStorage.setItem('userRoles', JSON.stringify(roles));
       }
 
+      if (referralCode?.trim() && data.session?.access_token) {
+        fetch('/api/referrals/claim', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${data.session.access_token}`,
+          },
+          body: JSON.stringify({ code: referralCode.trim().toUpperCase() }),
+        }).catch(() => {});
+      }
+
       if (normalizedRole !== 'dispensary') {
         if (data.session && !requiresEmailVerification(data.user) && phone) {
           router.push('/verify-phone');

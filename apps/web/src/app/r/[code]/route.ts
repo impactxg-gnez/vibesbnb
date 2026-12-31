@@ -5,7 +5,7 @@ import {
   REFERRAL_CODE_COOKIE,
 } from '@/lib/referrals/config';
 import { normalizeCode } from '@/lib/referrals/logic';
-import { lookupReferralCode } from '@/lib/referrals/store';
+import { lookupReferralCode, recordReferralClick } from '@/lib/referrals/store';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,6 +39,22 @@ export async function GET(
   const typeParam = incoming.searchParams.get('type');
   if (typeParam) {
     signup.searchParams.set('type', typeParam);
+  }
+
+  if (activeCode) {
+    try {
+      const forwardedFor = request.headers.get('x-forwarded-for') || '';
+      const ip = forwardedFor.split(',')[0]?.trim() || request.headers.get('x-real-ip') || '';
+      const userAgent = request.headers.get('user-agent') || '';
+      await recordReferralClick({
+        code: activeCode,
+        linkType: typeParam === 'host' ? 'host' : 'guest',
+        ip,
+        userAgent,
+      });
+    } catch (error) {
+      console.warn('[referrals] click tracking failed', error);
+    }
   }
 
   const response = NextResponse.redirect(signup);

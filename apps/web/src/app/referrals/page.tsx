@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { referralAffiliateConfig as config, isReferralAffiliateEnabledClient } from '@/lib/referrals/config';
+import { notifyReferralShare } from '@/lib/referrals/trackShare';
 import {
   Copy,
   Check,
@@ -113,7 +114,7 @@ const benefits = [
 ];
 
 export default function ReferAHostPage() {
-  const { user } = useAuth();
+  const { user, session } = useAuth();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [summary, setSummary] = useState<Summary | null>(null);
@@ -169,6 +170,12 @@ export default function ReferAHostPage() {
       await navigator.clipboard.writeText(text);
       setCopiedType(type);
       toast.success(type === 'code' ? 'Referral code copied!' : 'Referral link copied to clipboard!');
+      notifyReferralShare({
+        channel: type === 'code' ? 'copy_code' : 'copy_link',
+        linkType: type,
+        sharedUrl: type === 'code' ? activeLink || text : text,
+        accessToken: session?.access_token,
+      });
       setTimeout(() => setCopiedType(null), 2500);
     } catch {
       toast.error('Failed to copy. Please select and copy manually.');
@@ -194,6 +201,12 @@ export default function ReferAHostPage() {
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       try {
         await navigator.share({ title: shareTitle, text: shareText, url: link });
+        notifyReferralShare({
+          channel: 'native_share',
+          linkType: activeTab,
+          sharedUrl: link,
+          accessToken: session?.access_token,
+        });
         return;
       } catch (err) {
         if (err instanceof Error && err.name === 'AbortError') return;
@@ -368,6 +381,14 @@ export default function ReferAHostPage() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  notifyReferralShare({
+                    channel: 'whatsapp',
+                    linkType: activeTab,
+                    sharedUrl: activeLink,
+                    accessToken: session?.access_token,
+                  })
+                }
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#51372B]/20 dark:border-gray-700 bg-white dark:bg-gray-800 text-xs font-bold text-[#51372B] dark:text-gray-200 hover:bg-[#FAF3EA] dark:hover:bg-gray-700 transition-colors shadow-sm"
               >
                 <span>WhatsApp</span>
@@ -377,6 +398,14 @@ export default function ReferAHostPage() {
                 href={`mailto:?subject=${encodeURIComponent('Join VibesBNB & Get $25 Off')}&body=${encodeURIComponent(
                   `Hi,\n\nI wanted to invite you to VibesBNB. You can join with my referral link and get $25 off your booking fee:\n\n${activeLink}\n\nEnjoy!`
                 )}`}
+                onClick={() =>
+                  notifyReferralShare({
+                    channel: 'email',
+                    linkType: activeTab,
+                    sharedUrl: activeLink,
+                    accessToken: session?.access_token,
+                  })
+                }
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#51372B]/20 dark:border-gray-700 bg-white dark:bg-gray-800 text-xs font-bold text-[#51372B] dark:text-gray-200 hover:bg-[#FAF3EA] dark:hover:bg-gray-700 transition-colors shadow-sm"
               >
                 <span>Email</span>
@@ -388,6 +417,14 @@ export default function ReferAHostPage() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  notifyReferralShare({
+                    channel: 'twitter',
+                    linkType: activeTab,
+                    sharedUrl: activeLink,
+                    accessToken: session?.access_token,
+                  })
+                }
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#51372B]/20 dark:border-gray-700 bg-white dark:bg-gray-800 text-xs font-bold text-[#51372B] dark:text-gray-200 hover:bg-[#FAF3EA] dark:hover:bg-gray-700 transition-colors shadow-sm"
               >
                 <span>X / Twitter</span>

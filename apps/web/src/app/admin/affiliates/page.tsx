@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { AdminLayout } from '@/components/admin/AdminLayout';
@@ -97,12 +98,20 @@ export default function AdminAffiliatesPage() {
   return (
     <AdminLayout>
       <div className="p-2 sm:p-6 space-y-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Affiliates</h1>
-          <p className="text-sm text-gray-600 mt-1">
-            Manual payouts. Commission is on rent only, after the stay, and a payout row waits
-            until the unpaid balance reaches the minimum.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900">Affiliates</h1>
+            <p className="text-sm text-gray-600 mt-1">
+              Manual payouts. Commission is on rent only, after the stay, and a payout row waits
+              until the unpaid balance reaches the minimum.
+            </p>
+          </div>
+          <Link
+            href="/admin/referrals"
+            className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-forest-600 text-white text-sm font-medium hover:bg-forest-700 transition shrink-0"
+          >
+            View Referral Links →
+          </Link>
         </div>
 
         <form onSubmit={create} className="flex flex-wrap gap-3 items-end bg-white border rounded-lg p-4">
