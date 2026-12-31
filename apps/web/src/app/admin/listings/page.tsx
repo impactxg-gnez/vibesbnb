@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { AdminLayout } from '@/components/admin/AdminLayout';
+import { AdminHorizontalSlider } from '@/components/admin/AdminScrollSlider';
 import { isAdminUser } from '@/lib/auth/isAdmin';
 import {
   Search,
@@ -686,59 +687,61 @@ export default function ManageListingsPage() {
   return (
     <AdminLayout>
       <div>
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
           <div>
             <h1 className="text-2xl font-bold text-gray-900">Property Management</h1>
             <p className="text-sm text-gray-500 mt-1">
               Check listings to move only those photos to storage, or open a listing to edit it.
             </p>
           </div>
-          <div className="flex flex-wrap items-center justify-end gap-3">
-            <button
-              type="button"
-              onClick={handleMigrateSelectedPhotos}
-              disabled={migratingAllPhotos || selectedPhotoIds.size === 0}
-              title="Move base64 photos into storage for the listings you checked"
-              className="flex items-center gap-2 px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition disabled:opacity-50"
-            >
-              {migratingAllPhotos ? (
-                <Loader2 size={18} className="animate-spin" />
-              ) : (
-                <ImageIcon size={18} />
-              )}
-              {migratingAllPhotos
-                ? 'Moving photos…'
-                : selectedPhotoIds.size > 0
-                  ? `Move photos for ${selectedPhotoIds.size} selected`
-                  : 'Move photos for selected'}
-            </button>
-            <button
-              type="button"
-              onClick={handleMigrateAllPhotos}
-              disabled={migratingAllPhotos}
-              title="Move every listing's base64 photos into Supabase Storage so galleries can show them"
-              className="flex items-center gap-2 px-4 py-2 border border-sky-200 bg-sky-50 text-sky-800 rounded-lg hover:bg-sky-100 transition disabled:opacity-50"
-            >
-              {migratingAllPhotos ? 'Moving photos…' : 'Move all photos'}
-            </button>
-            <button
-              onClick={() => void reloadProperties({ silent: true })}
-              disabled={loadingProperties || isFetchingPage}
-              title="Refresh listings"
-              className="flex items-center gap-2 px-3 py-2 border border-gray-300 bg-white text-gray-700 rounded-lg hover:bg-gray-50 transition text-sm font-medium disabled:opacity-50"
-            >
-              <RefreshCw size={16} className={isFetchingPage ? 'animate-spin' : ''} />
-              Refresh
-            </button>
-            <button
-              onClick={handleSyncAllCoordinates}
-              disabled={syncing}
-              className="flex items-center gap-2 px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition disabled:opacity-50"
-            >
-              {syncing ? <Loader2 size={18} className="animate-spin" /> : <Wand2 size={18} />}
-              Sync All Coordinates
-            </button>
-          </div>
+          <AdminHorizontalSlider ariaLabel="Slide property actions" className="w-full lg:w-auto" stepPx={180}>
+            <div className="flex lg:flex-wrap items-center lg:justify-end gap-3 w-max lg:w-auto">
+              <button
+                type="button"
+                onClick={handleMigrateSelectedPhotos}
+                disabled={migratingAllPhotos || selectedPhotoIds.size === 0}
+                title="Move base64 photos into storage for the listings you checked"
+                className="flex items-center gap-2 px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition disabled:opacity-50 whitespace-nowrap shrink-0"
+              >
+                {migratingAllPhotos ? (
+                  <Loader2 size={18} className="animate-spin" />
+                ) : (
+                  <ImageIcon size={18} />
+                )}
+                {migratingAllPhotos
+                  ? 'Moving photos…'
+                  : selectedPhotoIds.size > 0
+                    ? `Move photos for ${selectedPhotoIds.size} selected`
+                    : 'Move photos for selected'}
+              </button>
+              <button
+                type="button"
+                onClick={handleMigrateAllPhotos}
+                disabled={migratingAllPhotos}
+                title="Move every listing's base64 photos into Supabase Storage so galleries can show them"
+                className="flex items-center gap-2 px-4 py-2 border border-sky-200 bg-sky-50 text-sky-800 rounded-lg hover:bg-sky-100 transition disabled:opacity-50 whitespace-nowrap shrink-0"
+              >
+                {migratingAllPhotos ? 'Moving photos…' : 'Move all photos'}
+              </button>
+              <button
+                onClick={() => void reloadProperties({ silent: true })}
+                disabled={loadingProperties || isFetchingPage}
+                title="Refresh listings"
+                className="flex items-center gap-2 px-3 py-2 border border-gray-300 bg-white text-gray-700 rounded-lg hover:bg-gray-50 transition text-sm font-medium disabled:opacity-50 whitespace-nowrap shrink-0"
+              >
+                <RefreshCw size={16} className={isFetchingPage ? 'animate-spin' : ''} />
+                Refresh
+              </button>
+              <button
+                onClick={handleSyncAllCoordinates}
+                disabled={syncing}
+                className="flex items-center gap-2 px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition disabled:opacity-50 whitespace-nowrap shrink-0"
+              >
+                {syncing ? <Loader2 size={18} className="animate-spin" /> : <Wand2 size={18} />}
+                Sync All Coordinates
+              </button>
+            </div>
+          </AdminHorizontalSlider>
         </div>
 
         {/* Search and Filters */}
@@ -1162,7 +1165,7 @@ export default function ManageListingsPage() {
               </button>
             </div>
 
-            <div className="p-5 space-y-6 max-h-[calc(100vh-8rem)] overflow-y-auto">
+            <div className="p-5 space-y-6 max-h-[calc(100dvh-8rem)] short:max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain">
               {selectedProperty.status === 'pending_approval' && (
                 <div className="flex gap-2">
                   <button

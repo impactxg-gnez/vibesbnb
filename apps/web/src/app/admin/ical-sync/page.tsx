@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AdminLayout } from '@/components/admin/AdminLayout';
+import { AdminHorizontalSlider } from '@/components/admin/AdminScrollSlider';
 import { useAuth } from '@/contexts/AuthContext';
 import { isAdminUser } from '@/lib/auth/isAdmin';
 import { getHeadersForAdminFetch } from '@/lib/supabase/adminSession';
@@ -277,7 +278,7 @@ export default function AdminIcalSyncPage() {
                   <p className="text-xs text-gray-500 mt-1">{bundle.hostEmail}</p>
                 ) : null}
               </div>
-              <div className="overflow-x-auto">
+              <AdminHorizontalSlider ariaLabel="Slide iCal sync table" depKey={bundle.rows.length} sliderClassName="px-2 pb-2">
                 <table className="w-full text-sm min-w-[720px]">
                   <thead>
                     <tr className="text-left text-xs uppercase tracking-wider text-gray-500 border-b border-gray-800">
@@ -351,7 +352,7 @@ export default function AdminIcalSyncPage() {
                     )}
                   </tbody>
                 </table>
-              </div>
+              </AdminHorizontalSlider>
             </div>
           </>
         )}

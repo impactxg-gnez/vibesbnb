@@ -5,7 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { AdminLayout } from '@/components/admin/AdminLayout';
 import { ConversationBookingPanel } from '@/components/chat/ConversationBookingPanel';
-import { MessageSquare, Search, User } from 'lucide-react';
+import { MessageSquare, Search, User, ChevronLeft } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { isAdminUser } from '@/lib/auth/isAdmin';
 import { getHeadersForAdminFetch } from '@/lib/supabase/adminSession';
@@ -60,6 +60,7 @@ export default function MessagesPage() {
   );
   const [searchQuery, setSearchQuery] = useState('');
   const [loadingConversations, setLoadingConversations] = useState(true);
+  const [showThreadOnMobile, setShowThreadOnMobile] = useState(Boolean(preselectedConversationId));
 
   useEffect(() => {
     if (!loading && !user) {
@@ -118,6 +119,7 @@ export default function MessagesPage() {
 
   const selectConversation = (conv: Conversation) => {
     setSelectedConversation(conv);
+    setShowThreadOnMobile(true);
     if (!conv.messages?.length) {
       void loadConversations(conv.id);
     }
@@ -153,22 +155,26 @@ export default function MessagesPage() {
 
   return (
     <AdminLayout>
-      <div className="flex h-[calc(100vh-200px)]">
-        <div className="w-1/3 border-r border-gray-200 bg-white rounded-l-lg shadow-sm flex flex-col">
-          <div className="p-4 border-b border-gray-200">
-            <h1 className="text-xl font-bold text-gray-900 mb-4">Messages</h1>
+      <div className="flex flex-col md:flex-row h-[calc(100dvh-13rem)] short:h-[calc(100dvh-9.5rem)] squat:h-[calc(100dvh-10.5rem)] md:h-[calc(100dvh-12rem)] min-h-[260px]">
+        <div
+          className={`${
+            showThreadOnMobile ? 'hidden md:flex' : 'flex'
+          } w-full md:w-1/3 md:min-w-[240px] border border-gray-200 md:border-r md:border-t-0 md:border-b-0 md:border-l-0 bg-white rounded-lg md:rounded-none md:rounded-l-lg shadow-sm flex-col min-h-0 flex-1 md:flex-none`}
+        >
+          <div className="p-3 sm:p-4 short:p-2.5 border-b border-gray-200 shrink-0">
+            <h1 className="text-lg sm:text-xl font-bold text-gray-900 mb-3 short:mb-2">Messages</h1>
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4 sm:w-5 sm:h-5" />
               <input
                 type="text"
                 placeholder="Search conversations..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent"
+                className="pl-9 sm:pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-forest-500 focus:border-transparent"
               />
             </div>
           </div>
-          <div className="flex-1 overflow-y-auto">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
             {loadingConversations ? (
               <div className="p-4 text-gray-500 text-sm">Loading conversations...</div>
             ) : filteredConversations.length === 0 ? (
@@ -182,7 +188,7 @@ export default function MessagesPage() {
                 <button
                   key={conv.id}
                   onClick={() => selectConversation(conv)}
-                  className={`w-full p-4 text-left border-b border-gray-200 hover:bg-gray-50 transition ${
+                  className={`w-full p-3 sm:p-4 text-left border-b border-gray-200 hover:bg-gray-50 transition ${
                     selectedConversation?.id === conv.id ? 'bg-forest-50' : ''
                   }`}
                 >
@@ -209,16 +215,30 @@ export default function MessagesPage() {
           </div>
         </div>
 
-        <div className="flex-1 flex flex-col bg-white rounded-r-lg shadow-sm min-w-0">
+        <div
+          className={`${
+            showThreadOnMobile ? 'flex' : 'hidden md:flex'
+          } flex-1 flex-col bg-white rounded-lg md:rounded-none md:rounded-r-lg shadow-sm min-w-0 min-h-0`}
+        >
           {selectedConversation ? (
             <>
-              <div className="p-4 border-b border-gray-200">
-                <h2 className="font-semibold text-gray-900">
-                  {selectedConversation.traveller_name || 'Traveller'} ↔{' '}
-                  {selectedConversation.host_name || 'Host'}
-                </h2>
+              <div className="p-3 sm:p-4 short:p-2.5 border-b border-gray-200 shrink-0">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowThreadOnMobile(false)}
+                    className="md:hidden inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-gray-200 text-xs font-medium text-gray-700 hover:bg-gray-100 shrink-0"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                    <span>Chats</span>
+                  </button>
+                  <h2 className="font-semibold text-gray-900 truncate">
+                    {selectedConversation.traveller_name || 'Traveller'} ↔{' '}
+                    {selectedConversation.host_name || 'Host'}
+                  </h2>
+                </div>
                 {selectedConversation.properties?.name && (
-                  <p className="text-sm text-gray-500 mt-1">
+                  <p className="text-sm text-gray-500 mt-1 truncate">
                     {selectedConversation.properties.name}
                     {selectedConversation.properties.location
                       ? ` · ${selectedConversation.properties.location}`

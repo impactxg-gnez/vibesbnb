@@ -4,6 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { AdminLayout } from '@/components/admin/AdminLayout';
+import { AdminHorizontalSlider } from '@/components/admin/AdminScrollSlider';
 import { createClient } from '@/lib/supabase/client';
 import { isAdminUser } from '@/lib/auth/isAdmin';
 import { getHeadersForAdminFetch } from '@/lib/supabase/adminSession';
@@ -268,33 +269,35 @@ Check browser console for full details and property data.`;
             {statsError} — counts below may be stale or empty. Try refreshing after signing in again.
           </div>
         )}
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
           <h1 className="text-2xl font-bold text-gray-900">Admin Dashboard</h1>
-          <div className="flex gap-3">
-            <button
-              onClick={handleDebugProperties}
-              className="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition flex items-center gap-2"
-            >
-              <RefreshCw className="w-4 h-4" />
-              Debug Properties
-            </button>
-            <button
-              onClick={handleCleanupProperties}
-              disabled={cleaningUp || grabbingImages}
-              className="px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
-            >
-              <RefreshCw className={`w-4 h-4 ${cleaningUp ? 'animate-spin' : ''}`} />
-              {cleaningUp ? 'Cleaning...' : 'Cleanup Properties'}
-            </button>
-            <button
-              onClick={handleGrabImages}
-              disabled={cleaningUp || grabbingImages}
-              className="px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
-            >
-              <Image className={`w-4 h-4 ${grabbingImages ? 'animate-spin' : ''}`} />
-              {grabbingImages ? 'Grabbing Images...' : 'Grab Images'}
-            </button>
-          </div>
+          <AdminHorizontalSlider ariaLabel="Slide dashboard actions" className="w-full sm:w-auto" stepPx={160}>
+            <div className="flex gap-3 w-max sm:w-auto">
+              <button
+                onClick={handleDebugProperties}
+                className="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition flex items-center gap-2 whitespace-nowrap shrink-0"
+              >
+                <RefreshCw className="w-4 h-4" />
+                Debug Properties
+              </button>
+              <button
+                onClick={handleCleanupProperties}
+                disabled={cleaningUp || grabbingImages}
+                className="px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 whitespace-nowrap shrink-0"
+              >
+                <RefreshCw className={`w-4 h-4 ${cleaningUp ? 'animate-spin' : ''}`} />
+                {cleaningUp ? 'Cleaning...' : 'Cleanup Properties'}
+              </button>
+              <button
+                onClick={handleGrabImages}
+                disabled={cleaningUp || grabbingImages}
+                className="px-4 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 whitespace-nowrap shrink-0"
+              >
+                <Image className={`w-4 h-4 ${grabbingImages ? 'animate-spin' : ''}`} />
+                {grabbingImages ? 'Grabbing Images...' : 'Grab Images'}
+              </button>
+            </div>
+          </AdminHorizontalSlider>
         </div>
 
         {/* User Statistics - Top Row */}

@@ -4,6 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { AdminLayout } from '@/components/admin/AdminLayout';
+import { AdminHorizontalSlider } from '@/components/admin/AdminScrollSlider';
 import { createClient } from '@/lib/supabase/client';
 import { isAdminUser } from '@/lib/auth/isAdmin';
 import { getHeadersForAdminFetch } from '@/lib/supabase/adminSession';
@@ -146,15 +147,15 @@ export default function AdminHostsPage() {
             <p className="text-gray-500">Review and approve host registrations</p>
           </div>
           
-          <div className="flex items-center gap-3">
-            <div className="relative">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full md:w-auto">
+            <div className="relative w-full sm:w-64">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
               <input
                 type="text"
                 placeholder="Search..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-9 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 outline-none w-64"
+                className="pl-9 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 outline-none w-full"
               />
             </div>
             <select
@@ -198,7 +199,7 @@ export default function AdminHostsPage() {
 
         {/* Applications List */}
         <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-          <div className="overflow-x-auto">
+          <AdminHorizontalSlider ariaLabel="Slide host applications table" depKey={filteredApplications.length} sliderClassName="px-2 pb-2">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-gray-50 border-b border-gray-100">
@@ -299,7 +300,7 @@ export default function AdminHostsPage() {
                 )}
               </tbody>
             </table>
-          </div>
+          </AdminHorizontalSlider>
         </div>
       </div>
     </AdminLayout>

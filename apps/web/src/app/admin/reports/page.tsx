@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/navigation';
 import { AdminLayout } from '@/components/admin/AdminLayout';
+import { AdminHorizontalSlider } from '@/components/admin/AdminScrollSlider';
 import {
   DollarSign,
   TrendingUp,
@@ -392,7 +393,7 @@ export default function ReportManagementPage() {
               <div className="px-6 py-4 border-b border-gray-200">
                 <h2 className="font-semibold text-gray-900">Daily breakdown</h2>
               </div>
-              <div className="overflow-x-auto">
+              <AdminHorizontalSlider ariaLabel="Slide daily breakdown table" depKey={reportData.breakdown.length} sliderClassName="px-2 pb-2">
                 <table className="min-w-full divide-y divide-gray-200 text-sm">
                   <thead className="bg-gray-50">
                     <tr>
@@ -448,7 +449,7 @@ export default function ReportManagementPage() {
                     )}
                   </tbody>
                 </table>
-              </div>
+              </AdminHorizontalSlider>
             </div>
 
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
@@ -456,7 +457,12 @@ export default function ReportManagementPage() {
                 <h2 className="font-semibold text-gray-900">Booking detail (review)</h2>
                 <p className="text-xs text-gray-500">Full detail is in the Excel download</p>
               </div>
-              <div className="overflow-x-auto max-h-[420px] overflow-y-auto">
+              <AdminHorizontalSlider
+                ariaLabel="Slide booking detail table"
+                depKey={reportData.rows.length}
+                contentClassName="max-h-[420px] overflow-y-auto"
+                sliderClassName="px-2 pb-2"
+              >
                 <table className="min-w-full divide-y divide-gray-200 text-sm">
                   <thead className="bg-gray-50 sticky top-0">
                     <tr>
@@ -519,7 +525,7 @@ export default function ReportManagementPage() {
                     )}
                   </tbody>
                 </table>
-              </div>
+              </AdminHorizontalSlider>
             </div>
           </>
         ) : (

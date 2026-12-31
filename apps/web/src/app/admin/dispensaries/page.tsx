@@ -4,6 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { AdminLayout } from '@/components/admin/AdminLayout';
+import { AdminHorizontalSlider } from '@/components/admin/AdminScrollSlider';
 import { createClient } from '@/lib/supabase/client';
 import { 
   Leaf, Check, X, MapPin, Truck, Search, Plus, 
@@ -276,8 +277,8 @@ export default function AdminDispensariesPage() {
         </div>
 
         {/* Search and Filter Bar */}
-        <div className="flex items-center gap-3">
-          <div className="relative flex-1 max-w-md">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+          <div className="relative flex-1 sm:max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
             <input
               type="text"
@@ -302,7 +303,7 @@ export default function AdminDispensariesPage() {
 
         {/* Dispensary List */}
         <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-          <div className="overflow-x-auto">
+          <AdminHorizontalSlider ariaLabel="Slide wellness partners table" depKey={filteredDispensaries.length} sliderClassName="px-2 pb-2">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-gray-50 border-b border-gray-100">
@@ -439,14 +440,14 @@ export default function AdminDispensariesPage() {
                 )}
               </tbody>
             </table>
-          </div>
+          </AdminHorizontalSlider>
         </div>
       </div>
 
       {/* Add Dispensary Modal */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto overscroll-contain">
             <div className="p-6 border-b border-gray-100">
               <h2 className="text-xl font-bold text-gray-900">Add New Wellness Partner</h2>
               <p className="text-sm text-gray-500">Manually add a dispensary partner</p>
@@ -533,7 +534,7 @@ export default function AdminDispensariesPage() {
       {/* Dispensary Details Modal */}
       {showDetailModal && selectedDispensary && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto overscroll-contain">
             <div className="p-6 border-b border-gray-100 flex justify-between items-start">
               <div>
                 <h2 className="text-xl font-bold text-gray-900">{selectedDispensary.name}</h2>
@@ -630,7 +631,7 @@ export default function AdminDispensariesPage() {
       {/* Inventory Modal */}
       {showInventoryModal && selectedDispensary && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90dvh] overflow-y-auto overscroll-contain">
             <div className="p-6 border-b border-gray-100 flex justify-between items-center">
               <div>
                 <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">

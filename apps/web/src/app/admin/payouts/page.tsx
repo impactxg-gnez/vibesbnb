@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/navigation';
 import { AdminLayout } from '@/components/admin/AdminLayout';
+import { AdminHorizontalSlider } from '@/components/admin/AdminScrollSlider';
 import { Check, X, Search } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { isAdminUser } from '@/lib/auth/isAdmin';
@@ -304,35 +305,37 @@ export default function ManagePayoutPage() {
           <h1 className="text-2xl font-bold text-gray-900">Manage Payouts</h1>
         </div>
 
-        <div className="flex gap-2 mb-6 border-b border-gray-200">
-          <button
-            type="button"
-            onClick={() => setMainTab('accounts')}
-            className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition ${
-              mainTab === 'accounts'
-                ? 'border-forest-600 text-forest-700'
-                : 'border-transparent text-gray-500 hover:text-gray-800'
-            }`}
-          >
-            Bank accounts
-          </button>
-          <button
-            type="button"
-            onClick={() => setMainTab('transfers')}
-            className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition ${
-              mainTab === 'transfers'
-                ? 'border-forest-600 text-forest-700'
-                : 'border-transparent text-gray-500 hover:text-gray-800'
-            }`}
-          >
-            Transfer queue
-          </button>
-        </div>
+        <AdminHorizontalSlider ariaLabel="Slide payout tabs" className="mb-6 border-b border-gray-200" stepPx={140}>
+          <div className="flex gap-2 w-max">
+            <button
+              type="button"
+              onClick={() => setMainTab('accounts')}
+              className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition whitespace-nowrap shrink-0 ${
+                mainTab === 'accounts'
+                  ? 'border-forest-600 text-forest-700'
+                  : 'border-transparent text-gray-500 hover:text-gray-800'
+              }`}
+            >
+              Bank accounts
+            </button>
+            <button
+              type="button"
+              onClick={() => setMainTab('transfers')}
+              className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition whitespace-nowrap shrink-0 ${
+                mainTab === 'transfers'
+                  ? 'border-forest-600 text-forest-700'
+                  : 'border-transparent text-gray-500 hover:text-gray-800'
+              }`}
+            >
+              Transfer queue
+            </button>
+          </div>
+        </AdminHorizontalSlider>
 
         {mainTab === 'accounts' && (
           <>
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 mb-6">
-              <div className="flex gap-4">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <div className="flex-1 relative">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                   <input
@@ -359,7 +362,7 @@ export default function ManagePayoutPage() {
             </div>
 
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-              <div className="overflow-x-auto">
+              <AdminHorizontalSlider ariaLabel="Slide bank accounts table" depKey={filteredPayouts.length} sliderClassName="px-2 pb-2">
                 <table className="min-w-full divide-y divide-gray-200">
                   <thead className="bg-gray-50">
                     <tr>
@@ -459,7 +462,7 @@ export default function ManagePayoutPage() {
                     )}
                   </tbody>
                 </table>
-              </div>
+              </AdminHorizontalSlider>
             </div>
           </>
         )}
@@ -499,7 +502,7 @@ export default function ManagePayoutPage() {
             </div>
 
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-              <div className="overflow-x-auto">
+              <AdminHorizontalSlider ariaLabel="Slide transfer queue table" depKey={filteredTransfers.length} sliderClassName="px-2 pb-2">
                 <table className="min-w-full divide-y divide-gray-200">
                   <thead className="bg-gray-50">
                     <tr>
@@ -609,7 +612,7 @@ export default function ManagePayoutPage() {
                     )}
                   </tbody>
                 </table>
-              </div>
+              </AdminHorizontalSlider>
             </div>
           </>
         )}

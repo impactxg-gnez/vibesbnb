@@ -378,32 +378,34 @@ Urban Loft,2,WiFi|Kitchen|Gym|Workspace,yes,https://images.unsplash.com/photo-15
           {showCsvUpload && (
             <div className="space-y-4">
               {/* Upload Mode Selector */}
-              <div className="flex gap-3 p-1 bg-gray-800 rounded-lg w-fit">
-                <button
-                  type="button"
-                  onClick={() => setUploadMode('csv')}
-                  className={`px-4 py-2 rounded-md font-medium transition ${
-                    uploadMode === 'csv'
-                      ? 'bg-emerald-600 text-white'
-                      : 'text-gray-400 hover:text-white'
-                  }`}
-                >
-                  📄 CSV Only (with URLs)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setUploadMode('zip')}
-                  className={`px-4 py-2 rounded-md font-medium transition ${
-                    uploadMode === 'zip'
-                      ? 'bg-emerald-600 text-white'
-                      : 'text-gray-400 hover:text-white'
-                  }`}
-                >
-                  📦 ZIP (with Images)
-                </button>
+              <div className="max-w-full overflow-x-auto admin-duo-scroll pb-1">
+                <div className="flex gap-3 p-1 bg-gray-800 rounded-lg w-max">
+                  <button
+                    type="button"
+                    onClick={() => setUploadMode('csv')}
+                    className={`px-4 py-2 rounded-md font-medium transition whitespace-nowrap shrink-0 ${
+                      uploadMode === 'csv'
+                        ? 'bg-emerald-600 text-white'
+                        : 'text-gray-400 hover:text-white'
+                    }`}
+                  >
+                    📄 CSV Only (with URLs)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setUploadMode('zip')}
+                    className={`px-4 py-2 rounded-md font-medium transition whitespace-nowrap shrink-0 ${
+                      uploadMode === 'zip'
+                        ? 'bg-emerald-600 text-white'
+                        : 'text-gray-400 hover:text-white'
+                    }`}
+                  >
+                    📦 ZIP (with Images)
+                  </button>
+                </div>
               </div>
 
-              <div className="flex gap-4">
+              <div className="flex flex-col sm:flex-row gap-4">
                 <label className="flex-1 flex items-center justify-center border-2 border-dashed border-gray-700 rounded-lg p-6 cursor-pointer hover:border-emerald-500 transition">
                   <div className="text-center">
                     <svg className="mx-auto h-12 w-12 text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">

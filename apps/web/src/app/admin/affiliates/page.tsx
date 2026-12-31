@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { notFound } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { AdminLayout } from '@/components/admin/AdminLayout';
+import { AdminHorizontalSlider } from '@/components/admin/AdminScrollSlider';
 import { getHeadersForAdminFetch } from '@/lib/supabase/adminSession';
 import { useAuth } from '@/contexts/AuthContext';
 import { isReferralAffiliateEnabledClient } from '@/lib/referrals/config';
@@ -95,7 +96,7 @@ export default function AdminAffiliatesPage() {
 
   return (
     <AdminLayout>
-      <div className="p-6 space-y-6">
+      <div className="p-2 sm:p-6 space-y-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Affiliates</h1>
           <p className="text-sm text-gray-600 mt-1">
@@ -105,22 +106,22 @@ export default function AdminAffiliatesPage() {
         </div>
 
         <form onSubmit={create} className="flex flex-wrap gap-3 items-end bg-white border rounded-lg p-4">
-          <label className="text-sm text-gray-700">
+          <label className="text-sm text-gray-700 flex-1 min-w-[160px]">
             Name
             <input
               value={name}
               onChange={(event) => setName(event.target.value)}
-              className="mt-1 block border rounded px-3 py-2"
+              className="mt-1 block w-full border rounded px-3 py-2"
               required
             />
           </label>
-          <label className="text-sm text-gray-700">
+          <label className="text-sm text-gray-700 flex-1 min-w-[180px]">
             Email
             <input
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="mt-1 block border rounded px-3 py-2"
+              className="mt-1 block w-full border rounded px-3 py-2"
               required
             />
           </label>
@@ -131,8 +132,9 @@ export default function AdminAffiliatesPage() {
 
         {loading ? <p className="text-gray-600">Loading…</p> : null}
 
-        <div className="overflow-x-auto bg-white border rounded-lg">
-          <table className="min-w-full text-sm">
+        <div className="bg-white border rounded-lg overflow-hidden">
+          <AdminHorizontalSlider ariaLabel="Slide affiliates table" depKey={rows.length} sliderClassName="px-2 pb-2">
+            <table className="min-w-full text-sm">
             <thead className="bg-gray-50 text-left">
               <tr>
                 <th className="px-3 py-2">Affiliate</th>
@@ -165,6 +167,7 @@ export default function AdminAffiliatesPage() {
               ) : null}
             </tbody>
           </table>
+          </AdminHorizontalSlider>
         </div>
 
         <div className="bg-white border rounded-lg p-4">

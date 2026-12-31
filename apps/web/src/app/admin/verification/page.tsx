@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/navigation';
 import { AdminLayout } from '@/components/admin/AdminLayout';
+import { AdminHorizontalSlider } from '@/components/admin/AdminScrollSlider';
 import { Check, X, ExternalLink } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { isAdminUser } from '@/lib/auth/isAdmin';
@@ -218,7 +219,7 @@ export default function DocumentVerificationPage() {
         </div>
 
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-          <div className="overflow-x-auto">
+          <AdminHorizontalSlider ariaLabel="Slide verification table" depKey={filtered.length} sliderClassName="px-2 pb-2">
             <table className="min-w-full divide-y divide-gray-200">
               <thead className="bg-gray-50">
                 <tr>
@@ -319,7 +320,7 @@ export default function DocumentVerificationPage() {
                 )}
               </tbody>
             </table>
-          </div>
+          </AdminHorizontalSlider>
         </div>
       </div>
     </AdminLayout>
